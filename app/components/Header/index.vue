@@ -49,9 +49,3 @@
   </header>
 </template>
 
-<script setup lang="ts">
-const colorMode = useColorMode();
-
-// 判断是否暗色模式
-const isDark = colorMode.preference === "dark";
-</script>

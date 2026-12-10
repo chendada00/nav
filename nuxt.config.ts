@@ -23,7 +23,6 @@ export default defineNuxtConfig({
     '@nuxt/eslint',
     '@nuxt/icon',
     '@nuxt/image',
-    '@nuxt/scripts',
     '@nuxtjs/supabase',
     '@nuxtjs/color-mode',
     '@nuxtjs/seo',
@@ -40,6 +39,8 @@ export default defineNuxtConfig({
   },
   // 禁用运行时 OG 图片生成，避免不必要的图片处理依赖。
   ogImage: { enabled: false },
+  // 链接检查是开发期 QA 功能；关闭后可省去每次构建后的链接爬取与网络等待。
+  linkChecker: { enabled: false },
   // dayjs 插件
   dayjs: {
     locales: ['zh-cn'],

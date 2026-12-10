@@ -4,7 +4,7 @@
 
 ### 📌 收藏好网站，让每一次访问都更简单。
 
-一个基于 Nuxt 4、Vue 3 与 Supabase 构建的现代化个人网址导航项目，支持分类管理、实时搜索、自定义站点图标、后台维护以及网站可用性自动检测。
+一个基于 Nuxt 4、Vue 3 与 Supabase 构建的现代化个人网址导航项目，支持分类管理、实时搜索、自定义站点图标、后台维护以及网站可用性检测。
 
 [🌐 在线体验](https://nav.伴随.cn/) · [📦 GitHub 仓库](https://github.com/chendada00/nav)
 
@@ -12,7 +12,7 @@
 ![Vue](https://img.shields.io/badge/Vue-3-4FC08D?logo=vuedotjs&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Supabase-Backend-3FCF8E?logo=supabase&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-Ready-3178C6?logo=typescript&logoColor=white)
-![License](https://img.shields.io/badge/License-See%20LICENSE-lightgrey)
+![License](https://img.shields.io/badge/License-Not%20Specified-lightgrey)
 
 </div>
 
@@ -40,7 +40,7 @@
 - 🌗 **明暗主题**：无缝切换浅色与深色外观，全天候护眼。
 - 📱 **响应式布局**：完美适配桌面端、平板以及各类移动设备。
 - 🔐 **安全认证与管理端**：基于 Supabase Auth 构建安全可靠的项目管理后台。
-- 🟢 **可用性实时探活**：通过 GitHub Actions 自动化检测网站 HTTP 响应状态。
+- 🟢 **可用性探活**：通过 GitHub Actions 检测网站 HTTP 响应状态（默认手动触发，定时执行需自行配置 cron）。
 - 💡 **详细状态提示**：直观查看检测时间、HTTP 状态码、响应耗时及异常原因。
 - 🕒 **本地时区对齐**：Day.js 默认采用 `Asia/Shanghai` 时区。
 - 🎨 **细腻交互体验**：柔和背景、流畅页面过渡与精致卡片悬浮交互。
@@ -60,7 +60,7 @@
 | **`@nuxtjs/supabase`** | Nuxt 与 Supabase 深度集成模块 |
 | **GitHub Actions** | 定期/手动执行网站可用性检测任务 |
 | **Day.js** | 高效的日期、时间及 UTC/时区处理 |
-| **GSAP / Motion** | 丝滑的页面动画与交互特效 |
+| **GSAP** | 站点标题的逐字入场动画等交互特效 |
 | **Nuxt SEO** | 全方位搜索引擎优化（SEO）能力支持 |
 
 ---
@@ -78,10 +78,9 @@ nav/
 │   │   └── 📂 icons/               # 自定义图标集合
 │   ├── 📂 components/              # Vue 公共及业务组件
 │   ├── 📂 layouts/                 # 页面骨架布局
+│   ├── 📂 lib/                     # 公共类型定义、枚举与工具
 │   ├── 📂 pages/                   # 视图页面路由
-│   ├── 📂 middleware/              # 页面路由中间件
 │   └── 📄 app.vue                  # 应用根组件及全局 Head 配置
-├── 📂 lib/                         # 公共类型定义、枚举与工具
 ├── 📂 server/
 │   └── 📂 api/                     # Nitro 服务端 API 接口
 ├── 📂 scripts/
@@ -91,6 +90,9 @@ nav/
 │   └── 📂 workflows/
 │       └── 📄 check-websites.yml   # 网站自动化检测 GitHub Action
 ├── 📄 .env.example                 # 环境变量模板文件
+├── 📄 .npmrc                       # pnpm 安装行为配置
+├── 📄 eslint.config.mjs            # ESLint 配置
+├── 📄 initSupabase.sql             # 基础建表与索引脚本（不含健康检测表）
 ├── 📄 nuxt.config.ts               # Nuxt 主配置文件
 ├── 📄 package.json                 # 依赖包管理与脚本命令
 ├── 📄 pnpm-lock.yaml               # pnpm 依赖锁文件
@@ -107,9 +109,9 @@ nav/
 
 | 🔑 变量名 | 📌 必填状态 | 📝 用途说明 | 💡 示例参考 |
 | :--- | :--- | :--- | :--- |
-| `SUPABASE_URL` | **是** | Supabase 项目 URL，供 Nuxt 模块建立连接 | `[https://xxxx.supabase.co](https://xxxx.supabase.co)` |
+| `SUPABASE_URL` | **是** | Supabase 项目 URL，供 Nuxt 模块建立连接 | `https://xxxx.supabase.co` |
 | `SUPABASE_KEY` | **是** | Supabase 客户端公开密钥（`anon/public` key） | `YOUR_SUPABASE_ANON_KEY` |
-| `NUXT_SITE_URL` | 生产环境建议 | 线上正式访问地址，用于生成生产环境 `baseUrl` | `[https://nav.example.com](https://nav.example.com)` |
+| `NUXT_SITE_URL` | 生产环境建议 | 线上正式访问地址，用于生成生产环境 `baseUrl` | `https://nav.example.com` |
 | `NUXT_SITE_NAME` | 否 | 站点名称，映射至 `runtimeConfig.public.siteTitle` | `伴随导航` |
 | `NUXT_SITE_DESCRIPTION` | 否 | 站点描述，映射至 `runtimeConfig.public.siteDescription` | `轻量、简洁的个人网址导航` |
 | `NUXT_SITE_KEYWORDS` | 否 | SEO 关键词，映射至 `runtimeConfig.public.siteKeywords` | `网址导航,效率工具` |
@@ -233,7 +235,7 @@ Nuxt 生产环境可以通过 `NUXT_PUBLIC_*` 变量覆盖 `runtimeConfig.public
 
 检测脚本使用 `website_id` 作为 `upsert` 冲突更新的唯一键，因此该字段需要具备**唯一约束（Unique Constraint）**；同时应建立与 `ds_websites.id` 对应的外键关系。请在 Supabase 中确认表、字段、类型、唯一约束、外键和 RLS 策略均已正确配置。
 
-> ⚠️ **建表提醒：** 本 README 不臆造完整建表 SQL：仓库当前没有随项目提供可核验的 Supabase schema/migration 文件。首次部署时，请以你现有 Supabase 数据库结构为准，不要直接执行未经核对的建表语句，以免覆盖已有数据。
+> ⚠️ **建表提醒：** 仓库根目录提供了 `initSupabase.sql`，但它**只包含 `ds_categorys` 与 `ds_websites` 两张表及其索引**，并没有创建 `ds_website_health`。如需使用可用性检测功能，请在 Supabase 中另外创建该表，并配置 `website_id` 唯一约束、与 `ds_websites.id` 的外键及相应 RLS 策略。首次部署时请以现有数据库结构为准，不要直接执行未经核对的建表语句，以免覆盖已有数据。
 
 ### 3. Supabase Auth 身份认证配置
 
@@ -245,8 +247,8 @@ Nuxt 生产环境可以通过 `NUXT_PUBLIC_*` 变量覆盖 `runtimeConfig.public
 
 部署线上服务后，请务必前往 Supabase Dashboard 的 **Authentication → URL Configuration** 中核对以下配置：
 
-1. **Site URL**：填写线上正式的主域名，例如 `[https://nav.example.com](https://nav.example.com)`。
-2. **Redirect URLs**：添加允许跳转的回调路径，例如 `[https://nav.example.com/confirm](https://nav.example.com/confirm)`。
+1. **Site URL**：填写线上正式的主域名，例如 `https://nav.example.com`。
+2. **Redirect URLs**：添加允许跳转的回调路径，例如 `https://nav.example.com/confirm`。
 3. **本地开发调试**：若需在本地测试登录，请按 Supabase 规范同步添加 `http://localhost:5173/confirm` 等本地回调地址。
 4. **第三方 OAuth**：若启用了 GitHub/Google 等第三方登录，还需前往对应开放平台更新回调 URL，确保全链路协议与路径一致。
 
@@ -678,7 +680,7 @@ pnpm generate
 
 ## 📄 许可证
 
-请以仓库中实际的 `LICENSE` 文件为准。使用、修改或二次分发前，请确认原项目及依赖的许可证要求。
+仓库当前未提供 `LICENSE` 文件。使用、修改或二次分发前，请与原作者确认授权，并遵守各开源依赖自身的许可证要求。
 
 ---
 

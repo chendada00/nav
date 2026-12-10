@@ -14,9 +14,6 @@ dependencies:
   '@nuxt/image':
     specifier: 1.10.0
     version: 1.10.0
-  '@nuxt/scripts':
-    specifier: 0.11.10
-    version: 0.11.10(@unhead/vue@2.0.12)(typescript@5.8.3)(vue@3.5.17)
   '@nuxt/ui':
     specifier: ^3.2.0
     version: 3.2.0(embla-carousel@8.6.0)(typescript@5.8.3)(vite@7.0.5)(vue-router@4.5.1)(vue@3.5.17)(zod@4.0.5)
@@ -32,9 +29,6 @@ dependencies:
   '@unhead/vue':
     specifier: ^2.0.3
     version: 2.0.12(vue@3.5.17)
-  '@vercel/analytics':
-    specifier: ^1.5.0
-    version: 1.5.0(vue-router@4.5.1)(vue@3.5.17)
   dayjs-nuxt:
     specifier: 2.1.11
     version: 2.1.11
@@ -47,21 +41,9 @@ dependencies:
   lunar-javascript:
     specifier: ^1.7.7
     version: 1.7.7
-  motion-v:
-    specifier: ^1.5.0
-    version: 1.5.0(vue@3.5.17)
   nuxt:
     specifier: ^4.0.0
-    version: 4.0.0(@vue/compiler-sfc@3.5.17)(eslint@9.31.0)(sass@1.89.2)(typescript@5.8.3)(vite@7.0.5)(vue-tsc@3.0.2)
-  nuxt-clarity-analytics:
-    specifier: 0.0.9
-    version: 0.0.9
-  nuxt-gtag:
-    specifier: 3.0.3
-    version: 3.0.3
-  nuxt-umami:
-    specifier: 3.2.0
-    version: 3.2.0
+    version: 4.0.0(@vue/compiler-sfc@3.5.17)(eslint@9.31.0)(typescript@5.8.3)(vite@7.0.5)(vue-tsc@3.0.2)
   vue:
     specifier: ^3.5.17
     version: 3.5.17(typescript@5.8.3)
@@ -88,9 +70,6 @@ devDependencies:
   release-it:
     specifier: ^19.0.4
     version: 19.0.4
-  sass:
-    specifier: ^1.89.2
-    version: 1.89.2
   typescript:
     specifier: ^5.8.3
     version: 5.8.3
@@ -1721,7 +1700,7 @@ packages:
     dependencies:
       '@nuxt/kit': 3.17.7(magicast@0.3.5)
       execa: 8.0.1
-      vite: 7.0.5(jiti@2.4.2)(sass@1.89.2)
+      vite: 7.0.5(jiti@2.4.2)
     transitivePeerDependencies:
       - magicast
     dev: false
@@ -1774,7 +1753,7 @@ packages:
       sirv: 3.0.1
       structured-clone-es: 1.0.0
       tinyglobby: 0.2.14
-      vite: 7.0.5(jiti@2.4.2)(sass@1.89.2)
+      vite: 7.0.5(jiti@2.4.2)
       vite-plugin-inspect: 11.3.0(@nuxt/kit@3.17.7)(vite@7.0.5)
       vite-plugin-vue-tracer: 1.0.0(vite@7.0.5)(vue@3.5.17)
       which: 5.0.0
@@ -1979,10 +1958,13 @@ packages:
       - '@vercel/blob'
       - '@vercel/kv'
       - aws4fetch
+      - bare-abort-controller
+      - bare-buffer
       - db0
       - idb-keyval
       - ioredis
       - magicast
+      - react-native-b4a
       - uploadthing
     dev: false
 
@@ -2065,65 +2047,6 @@ packages:
       defu: 6.1.4
       pathe: 2.0.3
       std-env: 3.9.0
-    dev: false
-
-  /@nuxt/scripts@0.11.10(@unhead/vue@2.0.12)(typescript@5.8.3)(vue@3.5.17):
-    resolution: {integrity: sha512-w6CQcUSuRfCr/HYxOL3u2ztDvMgIHYPQj9EGTAxtxIT4EbDavjooHOEv7mwOeOjWFGRUlhrdNTc1bTV9ndwfww==}
-    peerDependencies:
-      '@stripe/stripe-js': ^7.0.0
-      '@types/google.maps': ^3.58.1
-      '@types/vimeo__player': ^2.18.3
-      '@types/youtube': ^0.1.0
-      '@unhead/vue': ^2.0.3
-    peerDependenciesMeta:
-      '@stripe/stripe-js':
-        optional: true
-      '@types/google.maps':
-        optional: true
-      '@types/vimeo__player':
-        optional: true
-      '@types/youtube':
-        optional: true
-    dependencies:
-      '@nuxt/kit': 4.0.0
-      '@unhead/vue': 2.0.12(vue@3.5.17)
-      '@vueuse/core': 13.5.0(vue@3.5.17)
-      consola: 3.4.2
-      defu: 6.1.4
-      h3: 1.15.3
-      magic-string: 0.30.17
-      ofetch: 1.4.1
-      ohash: 2.0.11
-      pathe: 2.0.3
-      pkg-types: 2.2.0
-      sirv: 3.0.1
-      std-env: 3.9.0
-      ufo: 1.6.1
-      unplugin: 2.3.5
-      unstorage: 1.16.1(db0@0.3.2)(ioredis@5.6.1)
-      valibot: 1.1.0(typescript@5.8.3)
-    transitivePeerDependencies:
-      - '@azure/app-configuration'
-      - '@azure/cosmos'
-      - '@azure/data-tables'
-      - '@azure/identity'
-      - '@azure/keyvault-secrets'
-      - '@azure/storage-blob'
-      - '@capacitor/preferences'
-      - '@deno/kv'
-      - '@netlify/blobs'
-      - '@planetscale/database'
-      - '@upstash/redis'
-      - '@vercel/blob'
-      - '@vercel/kv'
-      - aws4fetch
-      - db0
-      - idb-keyval
-      - ioredis
-      - magicast
-      - typescript
-      - uploadthing
-      - vue
     dev: false
 
   /@nuxt/telemetry@2.6.6:
@@ -2259,7 +2182,7 @@ packages:
       - vue
     dev: false
 
-  /@nuxt/vite-builder@4.0.0(eslint@9.31.0)(sass@1.89.2)(typescript@5.8.3)(vue-tsc@3.0.2)(vue@3.5.17):
+  /@nuxt/vite-builder@4.0.0(eslint@9.31.0)(typescript@5.8.3)(vue-tsc@3.0.2)(vue@3.5.17):
     resolution: {integrity: sha512-bg+t5CsHoVlyezx1L/3H/0DVi04HOnD80hwlQK8+AeFO6HpyqC9lg1+HCFgNWpgiA9k8j5T6y1Pt1rmIoB4L8A==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
@@ -2291,8 +2214,8 @@ packages:
       std-env: 3.9.0
       ufo: 1.6.1
       unenv: 2.0.0-rc.18
-      vite: 7.0.5(jiti@2.4.2)(sass@1.89.2)
-      vite-node: 3.2.4(jiti@2.4.2)(sass@1.89.2)
+      vite: 7.0.5(jiti@2.4.2)
+      vite-node: 3.2.4(jiti@2.4.2)
       vite-plugin-checker: 0.10.0(eslint@9.31.0)(typescript@5.8.3)(vite@7.0.5)(vue-tsc@3.0.2)
       vue: 3.5.17(typescript@5.8.3)
       vue-bundle-renderer: 2.1.1
@@ -3073,6 +2996,7 @@ packages:
     cpu: [arm64]
     os: [android]
     requiresBuild: true
+    dev: false
     optional: true
 
   /@parcel/watcher-darwin-arm64@2.5.1:
@@ -3081,6 +3005,7 @@ packages:
     cpu: [arm64]
     os: [darwin]
     requiresBuild: true
+    dev: false
     optional: true
 
   /@parcel/watcher-darwin-x64@2.5.1:
@@ -3089,6 +3014,7 @@ packages:
     cpu: [x64]
     os: [darwin]
     requiresBuild: true
+    dev: false
     optional: true
 
   /@parcel/watcher-freebsd-x64@2.5.1:
@@ -3097,6 +3023,7 @@ packages:
     cpu: [x64]
     os: [freebsd]
     requiresBuild: true
+    dev: false
     optional: true
 
   /@parcel/watcher-linux-arm-glibc@2.5.1:
@@ -3106,6 +3033,7 @@ packages:
     os: [linux]
     libc: [glibc]
     requiresBuild: true
+    dev: false
     optional: true
 
   /@parcel/watcher-linux-arm-musl@2.5.1:
@@ -3115,6 +3043,7 @@ packages:
     os: [linux]
     libc: [musl]
     requiresBuild: true
+    dev: false
     optional: true
 
   /@parcel/watcher-linux-arm64-glibc@2.5.1:
@@ -3124,6 +3053,7 @@ packages:
     os: [linux]
     libc: [glibc]
     requiresBuild: true
+    dev: false
     optional: true
 
   /@parcel/watcher-linux-arm64-musl@2.5.1:
@@ -3133,6 +3063,7 @@ packages:
     os: [linux]
     libc: [musl]
     requiresBuild: true
+    dev: false
     optional: true
 
   /@parcel/watcher-linux-x64-glibc@2.5.1:
@@ -3142,6 +3073,7 @@ packages:
     os: [linux]
     libc: [glibc]
     requiresBuild: true
+    dev: false
     optional: true
 
   /@parcel/watcher-linux-x64-musl@2.5.1:
@@ -3151,6 +3083,7 @@ packages:
     os: [linux]
     libc: [musl]
     requiresBuild: true
+    dev: false
     optional: true
 
   /@parcel/watcher-wasm@2.5.1:
@@ -3170,6 +3103,7 @@ packages:
     cpu: [arm64]
     os: [win32]
     requiresBuild: true
+    dev: false
     optional: true
 
   /@parcel/watcher-win32-ia32@2.5.1:
@@ -3178,6 +3112,7 @@ packages:
     cpu: [ia32]
     os: [win32]
     requiresBuild: true
+    dev: false
     optional: true
 
   /@parcel/watcher-win32-x64@2.5.1:
@@ -3186,6 +3121,7 @@ packages:
     cpu: [x64]
     os: [win32]
     requiresBuild: true
+    dev: false
     optional: true
 
   /@parcel/watcher@2.5.1:
@@ -3211,6 +3147,7 @@ packages:
       '@parcel/watcher-win32-arm64': 2.5.1
       '@parcel/watcher-win32-ia32': 2.5.1
       '@parcel/watcher-win32-x64': 2.5.1
+    dev: false
     bundledDependencies:
       - napi-wasm
 
@@ -3959,7 +3896,7 @@ packages:
 
   /@tailwindcss/oxide@4.1.11:
     resolution: {integrity: sha512-Q69XzrtAhuyfHo+5/HMgr1lAiPP/G40OMFAnws7xcFEYqcypZmdW8eGXaOUIeOl1dzPJBPENXgbjsOyhg2nkrg==}
-    engines: {node: '>=14.0.0'}
+    engines: {node: '>= 10'}
     requiresBuild: true
     dependencies:
       detect-libc: 2.0.4
@@ -4004,7 +3941,7 @@ packages:
       '@tailwindcss/node': 4.1.11
       '@tailwindcss/oxide': 4.1.11
       tailwindcss: 4.1.11
-      vite: 7.0.5(jiti@2.4.2)(sass@1.89.2)
+      vite: 7.0.5(jiti@2.4.2)
     dev: false
 
   /@tanstack/table-core@8.21.3:
@@ -4497,36 +4434,6 @@ packages:
     dev: false
     optional: true
 
-  /@vercel/analytics@1.5.0(vue-router@4.5.1)(vue@3.5.17):
-    resolution: {integrity: sha512-MYsBzfPki4gthY5HnYN7jgInhAZ7Ac1cYDoRWFomwGHWEX7odTEzbtg9kf/QSo7XEsEAqlQugA6gJ2WS2DEa3g==}
-    peerDependencies:
-      '@remix-run/react': ^2
-      '@sveltejs/kit': ^1 || ^2
-      next: '>= 13'
-      react: ^18 || ^19 || ^19.0.0-rc
-      svelte: '>= 4'
-      vue: ^3
-      vue-router: ^4
-    peerDependenciesMeta:
-      '@remix-run/react':
-        optional: true
-      '@sveltejs/kit':
-        optional: true
-      next:
-        optional: true
-      react:
-        optional: true
-      svelte:
-        optional: true
-      vue:
-        optional: true
-      vue-router:
-        optional: true
-    dependencies:
-      vue: 3.5.17(typescript@5.8.3)
-      vue-router: 4.5.1(vue@3.5.17)
-    dev: false
-
   /@vercel/nft@0.29.4(rollup@4.45.1):
     resolution: {integrity: sha512-6lLqMNX3TuycBPABycx7A9F1bHQR7kiQln6abjFbPrf5C/05qHM9M5E4PeTE59c7z8g6vHnx1Ioihb2AQl7BTA==}
     engines: {node: '>=18'}
@@ -4561,7 +4468,7 @@ packages:
       '@babel/plugin-transform-typescript': 7.28.0(@babel/core@7.28.0)
       '@rolldown/pluginutils': 1.0.0-beta.28
       '@vue/babel-plugin-jsx': 1.4.0(@babel/core@7.28.0)
-      vite: 7.0.5(jiti@2.4.2)(sass@1.89.2)
+      vite: 7.0.5(jiti@2.4.2)
       vue: 3.5.17(typescript@5.8.3)
     transitivePeerDependencies:
       - supports-color
@@ -4575,7 +4482,7 @@ packages:
       vue: ^3.2.25
     dependencies:
       '@rolldown/pluginutils': 1.0.0-beta.19
-      vite: 7.0.5(jiti@2.4.2)(sass@1.89.2)
+      vite: 7.0.5(jiti@2.4.2)
       vue: 3.5.17(typescript@5.8.3)
     dev: false
 
@@ -5224,12 +5131,100 @@ packages:
     resolution: {integrity: sha512-OnAYlL5b7LEkALw87fUVafQw5rVR9RjwGd4KUwNQ6DrrNmaVaUCgLipfVlzrPQ4tWOR9P0IXGNOx50jYCCdSJg==}
     dev: false
 
+  /b4a@1.9.1:
+    resolution: {integrity: sha512-wQ4kgHP47WD4hWCOU8O5F+uqRpalCJLHxWmuY8KSjg2TttSIe7UP/MRvXHQi7jiV5B6N0aVWnMEZed0rDYtGdg==}
+    requiresBuild: true
+    peerDependencies:
+      react-native-b4a: '*'
+    peerDependenciesMeta:
+      react-native-b4a:
+        optional: true
+    dev: false
+    optional: true
+
   /balanced-match@1.0.2:
     resolution: {integrity: sha512-3oSeUO0TMV67hN1AmbXsK4yaqU7tjiHlbxRDZOpH0KW9+CeX4bRAaX0Anxt0tx2MrpRpWwQaPwIlISEJhYU5Pw==}
+
+  /bare-buffer@3.7.4:
+    resolution: {integrity: sha512-J7JAMtFcCrE9/5BtnexA+iyxoZB23YYmY0UHxtAyYMt531pex700+phkJ0ofqczoJAzBYVo10ZivEkKgq/7dSQ==}
+    engines: {bare: '>=1.20.0'}
+    requiresBuild: true
+    dev: false
+    optional: true
+
+  /bare-events@2.10.3:
+    resolution: {integrity: sha512-FA6flBh37AHHzhKco3xneGIfGYaMiPw1D5mn7SlWkqV/QLLqi46ZOSzULnaiATntxshiB1OAdte+B1bHnIw38Q==}
+    requiresBuild: true
+    peerDependencies:
+      bare-abort-controller: '*'
+    peerDependenciesMeta:
+      bare-abort-controller:
+        optional: true
+    dev: false
+    optional: true
 
   /bare-events@2.6.0:
     resolution: {integrity: sha512-EKZ5BTXYExaNqi3I3f9RtEsaI/xBSGjE0XZCZilPzFAV/goswFHuPd9jEZlPIZ/iNZJwDSao9qRiScySz7MbQg==}
     requiresBuild: true
+    dev: false
+    optional: true
+
+  /bare-fs@4.8.8:
+    resolution: {integrity: sha512-T98Fau5GoDAgsg4nansBou+tJrDEb5Ros1x4IxEcfnYQqTk+mLA6GAh+lxfCcNo3mtGxIQ8eWPD4K/Wr6dIqmg==}
+    engines: {bare: '>=1.28.0'}
+    requiresBuild: true
+    peerDependencies:
+      bare-buffer: '*'
+    peerDependenciesMeta:
+      bare-buffer:
+        optional: true
+    dependencies:
+      bare-events: 2.6.0
+      bare-path: 3.1.3
+      bare-stream: 2.13.4(bare-events@2.6.0)
+      bare-url: 2.7.0
+    transitivePeerDependencies:
+      - bare-abort-controller
+      - react-native-b4a
+    dev: false
+    optional: true
+
+  /bare-path@3.1.3:
+    resolution: {integrity: sha512-8r+FVU/o4zcFmpCDqbqAYhHHbtXPP+cyZKo7DRGRWc7OLlNs4TMaSQEpXL/sIdzyEG0M7RHw4B7xYMGrTc+qrg==}
+    requiresBuild: true
+    dev: false
+    optional: true
+
+  /bare-stream@2.13.4(bare-events@2.6.0):
+    resolution: {integrity: sha512-PcrQ8lVLbiJscNm1Kez+Yp4Gy4AHGcN1lzwjvf5NybWen7VvEgUfyfnXYJ2zNqWnzOfCb1Abq6lH8ti0syQszA==}
+    requiresBuild: true
+    peerDependencies:
+      bare-abort-controller: '*'
+      bare-buffer: '*'
+      bare-events: '*'
+    peerDependenciesMeta:
+      bare-abort-controller:
+        optional: true
+      bare-buffer:
+        optional: true
+      bare-events:
+        optional: true
+    dependencies:
+      b4a: 1.9.1
+      bare-events: 2.6.0
+      streamx: 2.28.1
+      teex: 1.0.1
+    transitivePeerDependencies:
+      - react-native-b4a
+    dev: false
+    optional: true
+
+  /bare-url@2.7.0:
+    resolution: {integrity: sha512-48b3W9LRAceBrmsMr5IbSyC1MedLDfhOUOmpnBhCBNCPskfFf+2Ruo0uGn17BxfLTjBavg4bfAOZKRXWRAF1gg==}
+    requiresBuild: true
+    dependencies:
+      bare-buffer: 3.7.4
+      bare-path: 3.1.3
     dev: false
     optional: true
 
@@ -6300,6 +6295,7 @@ packages:
     engines: {node: '>=0.10'}
     hasBin: true
     requiresBuild: true
+    dev: false
 
   /detect-libc@2.0.4:
     resolution: {integrity: sha512-3UDv+G9CsCKO1WKMGw9fwq/SWJYbI0c5Y7LU1AXYoDdbhE2AHQ6N6Nb34sG8Fj7T5APy8qXDCKuuIHd1BR0tVA==}
@@ -7204,6 +7200,16 @@ packages:
     engines: {node: '>=6'}
     dev: false
 
+  /events-universal@1.0.1:
+    resolution: {integrity: sha512-LUd5euvbMLpwOF8m6ivPCbhQeSiYVNb8Vs0fQ8QjXo0JTkEHpz8pxdQf0gStltaPpw0Cca8b39KxvK9cfKRiAw==}
+    requiresBuild: true
+    dependencies:
+      bare-events: 2.10.3
+    transitivePeerDependencies:
+      - bare-abort-controller
+    dev: false
+    optional: true
+
   /events@3.3.0:
     resolution: {integrity: sha512-mQw+2fkQbALzQ7V0MY0IqdnXNOeTtP4r0lN9z7AAawCXgqea7bDii20AYrIBrFd/Hx0M2Ocz6S111CaFkUcb0Q==}
     engines: {node: '>=0.8.x'}
@@ -7465,25 +7471,6 @@ packages:
 
   /fraction.js@4.3.7:
     resolution: {integrity: sha512-ZsDfxO51wGAXREY55a7la9LScWpwv9RxIrYABrlvOFBlH/ShPnrtsXeuUIfXKKOVicNxQ+o8JTbJvjS4M89yew==}
-    dev: false
-
-  /framer-motion@12.22.0:
-    resolution: {integrity: sha512-qG07rR8/mboCNU34nORbrIbBXbJzP4aDqBdr67TAIVlMryDEOwh7LXjylWovlnPCMg78ExoY0Gn2F1fV+3DNIw==}
-    peerDependencies:
-      '@emotion/is-prop-valid': '*'
-      react: ^18.0.0 || ^19.0.0
-      react-dom: ^18.0.0 || ^19.0.0
-    peerDependenciesMeta:
-      '@emotion/is-prop-valid':
-        optional: true
-      react:
-        optional: true
-      react-dom:
-        optional: true
-    dependencies:
-      motion-dom: 12.22.0
-      motion-utils: 12.23.6
-      tslib: 2.8.1
     dev: false
 
   /fresh@2.0.0:
@@ -7854,10 +7841,6 @@ packages:
     engines: {node: '>=6'}
     dev: false
 
-  /hey-listen@1.0.8:
-    resolution: {integrity: sha512-COpmrF2NOg4TBWUJ5UVyaCU2A88wEMkUPK4hNqyCkqHbxT92BbvfjoSozkAIIm6XhicGlJHhFdullInrdhwU8Q==}
-    dev: false
-
   /hookable@5.5.3:
     resolution: {integrity: sha512-Yc+BQe8SvoXH1643Qez1zqLRmbA5rCL+sSmk6TVos0LWVfNIB7PGncdlId77WzLGSIB5KaWgTaNTs2lNVEI6VQ==}
     dev: false
@@ -7946,9 +7929,6 @@ packages:
     engines: {node: '>=16.x'}
     hasBin: true
     dev: false
-
-  /immutable@5.1.3:
-    resolution: {integrity: sha512-+chQdDfvscSF1SJqv2gn4SRO2ZyS3xL3r7IW/wWEEzrzLisnOlKiQu5ytC/BVNcS15C39WT2Hg/bjKjDMcu+zg==}
 
   /import-fresh@3.3.1:
     resolution: {integrity: sha512-TR3KfrTZTYLPB6jUjfx6MF9WcWrHL9su5TObK4ZkYgBdWKPOFoSoQIdEuTuR82pmtxH2spWG9h6etwfr1pLBqQ==}
@@ -8082,9 +8062,12 @@ packages:
       - '@vercel/blob'
       - '@vercel/kv'
       - aws4fetch
+      - bare-abort-controller
+      - bare-buffer
       - db0
       - idb-keyval
       - ioredis
+      - react-native-b4a
       - uploadthing
     dev: false
     optional: true
@@ -9098,33 +9081,6 @@ packages:
       node-source-walk: 7.0.1
     dev: false
 
-  /motion-dom@12.22.0:
-    resolution: {integrity: sha512-ooH7+/BPw9gOsL9VtPhEJHE2m4ltnhMlcGMhEqA0YGNhKof7jdaszvsyThXI6LVIKshJUZ9/CP6HNqQhJfV7kw==}
-    dependencies:
-      motion-utils: 12.23.6
-    dev: false
-
-  /motion-utils@12.23.6:
-    resolution: {integrity: sha512-eAWoPgr4eFEOFfg2WjIsMoqJTW6Z8MTUCgn/GZ3VRpClWBdnbjryiA3ZSNLyxCTmCQx4RmYX6jX1iWHbenUPNQ==}
-    dev: false
-
-  /motion-v@1.5.0(vue@3.5.17):
-    resolution: {integrity: sha512-AIwI0U0ZlxDgdtjZKNzSpUo+X3IKRUGNqrdf+hig3TIehxgFds4gSL3amqsx9iZIGjYnGDdlwuqxKPYR1cxiTQ==}
-    peerDependencies:
-      vue: '>=3.0.0'
-    dependencies:
-      '@vueuse/core': 10.11.1(vue@3.5.17)
-      framer-motion: 12.22.0
-      hey-listen: 1.0.8
-      motion-dom: 12.22.0
-      vue: 3.5.17(typescript@5.8.3)
-    transitivePeerDependencies:
-      - '@emotion/is-prop-valid'
-      - '@vue/composition-api'
-      - react
-      - react-dom
-    dev: false
-
   /mrmime@2.0.1:
     resolution: {integrity: sha512-Y3wQdFg2Va6etvQ5I82yUhGdsKrcYox6p7FfL1LbK2J4V01F9TGlepTIhnK24t7koZibmg82KGglhA1XK5IsLQ==}
     engines: {node: '>=10'}
@@ -9331,6 +9287,7 @@ packages:
   /node-addon-api@7.1.1:
     resolution: {integrity: sha512-5m3bsyrjFWE1xf7nz7YXdN4udnVtXK6/Yfgn5qnahL6bCkf2yKt4k3nuTKAtT4r3IG8JNR2ncsIMdZuAzJjHQQ==}
     requiresBuild: true
+    dev: false
 
   /node-domexception@1.0.0:
     resolution: {integrity: sha512-/jKZoMpw0F8GRwl4/eLROPA3cfcXtLApP0QzLmUT/HuPCZWyB7IY9ZrMeKw2O/nFIqPQB3PVM9aYm0F312AXDQ==}
@@ -9439,25 +9396,6 @@ packages:
     resolution: {integrity: sha512-lqjrjmaOoAnWfMmBPL+XNnynZh2+swxiX3WUE0s4yEHI6m+AwrK2UZOimIRl3X/4QctVqS8AiZjFqyOGrMXb/w==}
     dependencies:
       boolbase: 1.0.0
-    dev: false
-
-  /nuxt-clarity-analytics@0.0.9:
-    resolution: {integrity: sha512-H5w+B5XOm9hdoVn3CnDCKIcnZli48UwuD8fP1bOogse0NVxNDUKhW0pdqOMRkniL/oORiqIwMrEZh12YE+23KQ==}
-    dependencies:
-      '@nuxt/kit': 3.17.7(magicast@0.3.5)
-    transitivePeerDependencies:
-      - magicast
-    dev: false
-
-  /nuxt-gtag@3.0.3:
-    resolution: {integrity: sha512-1XZc9I3DiF2GC07P7uQOlGN4v1cbnLwWHaQUIlayp4pg0h7wOrna5Nl733/2rXq7ktPL3fT8NBJR7OsV9BtJRA==}
-    dependencies:
-      '@nuxt/kit': 3.17.7(magicast@0.3.5)
-      defu: 6.1.4
-      pathe: 2.0.3
-      ufo: 1.6.1
-    transitivePeerDependencies:
-      - magicast
     dev: false
 
   /nuxt-link-checker@4.3.1(vite@7.0.5)(vue@3.5.17):
@@ -9623,16 +9561,7 @@ packages:
       - vue
     dev: false
 
-  /nuxt-umami@3.2.0:
-    resolution: {integrity: sha512-fqX5tX+2P/5J0fES3C7ykJP6H4bcP8fJzYZP7UcIW0ibwuLRbBzTRDdCd7gEkaXB0nABpSfKlCVInhMcIs07GA==}
-    dependencies:
-      '@nuxt/kit': 3.17.7(magicast@0.3.5)
-      request-ip: 3.3.0
-    transitivePeerDependencies:
-      - magicast
-    dev: false
-
-  /nuxt@4.0.0(@vue/compiler-sfc@3.5.17)(eslint@9.31.0)(sass@1.89.2)(typescript@5.8.3)(vite@7.0.5)(vue-tsc@3.0.2):
+  /nuxt@4.0.0(@vue/compiler-sfc@3.5.17)(eslint@9.31.0)(typescript@5.8.3)(vite@7.0.5)(vue-tsc@3.0.2):
     resolution: {integrity: sha512-HMhAEW59Ws3ty8SUZ0icOPoqP5xMaThZA5h7A7pz1Gl/feW1FwtJZnqjZ/aO/Xv2TlTIbkil2OOolDpJOAQjUg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
@@ -9651,7 +9580,7 @@ packages:
       '@nuxt/kit': 4.0.0
       '@nuxt/schema': 4.0.0
       '@nuxt/telemetry': 2.6.6
-      '@nuxt/vite-builder': 4.0.0(eslint@9.31.0)(sass@1.89.2)(typescript@5.8.3)(vue-tsc@3.0.2)(vue@3.5.17)
+      '@nuxt/vite-builder': 4.0.0(eslint@9.31.0)(typescript@5.8.3)(vue-tsc@3.0.2)(vue@3.5.17)
       '@unhead/vue': 2.0.12(vue@3.5.17)
       '@vue/shared': 3.5.17
       c12: 3.1.0(magicast@0.3.5)
@@ -10950,10 +10879,6 @@ packages:
     resolution: {integrity: sha512-/hS+Y0u3aOfIETiaiirUFwDBDzmXPvO+jAfKTitUngIPzdKc6Z0LoFjM/CK5PL4C+eKwHohlHAb6H0VFfmmUsw==}
     dev: false
 
-  /request-ip@3.3.0:
-    resolution: {integrity: sha512-cA6Xh6e0fDBBBwH77SLJaJPBmD3nWVAcF9/XAcsrIHdjhFzFiB5aNQFytdjCGPezU3ROwrR11IddKAM08vohxA==}
-    dev: false
-
   /require-directory@2.1.1:
     resolution: {integrity: sha512-fGxEI7+wsG9xrvdjsrlmL22OMTTiHRwAMroiEeMgq8gzoLC/PQr7RsRDSTLUg/bZAZtF+TVIkHc6/4RIKrui+Q==}
     engines: {node: '>=0.10.0'}
@@ -11136,17 +11061,6 @@ packages:
     resolution: {integrity: sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==}
     dev: true
 
-  /sass@1.89.2:
-    resolution: {integrity: sha512-xCmtksBKd/jdJ9Bt9p7nPKiuqrlBMBuuGkQlkhZjjQk3Ty48lv93k5Dq6OPkKt4XwxDJ7tvlfrTa1MPA9bf+QA==}
-    engines: {node: '>=14.0.0'}
-    hasBin: true
-    dependencies:
-      chokidar: 4.0.3
-      immutable: 5.1.3
-      source-map-js: 1.2.1
-    optionalDependencies:
-      '@parcel/watcher': 2.5.1
-
   /satori-html@0.3.2:
     resolution: {integrity: sha512-wjTh14iqADFKDK80e51/98MplTGfxz2RmIzh0GqShlf4a67+BooLywF17TvJPD6phO0Hxm7Mf1N5LtRYvdkYRA==}
     dependencies:
@@ -11285,8 +11199,12 @@ packages:
       prebuild-install: 7.1.3
       semver: 7.7.2
       simple-get: 4.0.1
-      tar-fs: 2.1.3
+      tar-fs: 3.1.4
       tunnel-agent: 0.6.0
+    transitivePeerDependencies:
+      - bare-abort-controller
+      - bare-buffer
+      - react-native-b4a
     dev: false
     optional: true
     bundledDependencies:
@@ -11541,6 +11459,18 @@ packages:
       bare-events: 2.6.0
     dev: false
 
+  /streamx@2.28.1:
+    resolution: {integrity: sha512-zEzXb0s5Cds7tqMH6rhZ05lcJydCWiQPEwiNngVqzsxCc962vLY4Uw+mW7od8kDH258k2Uz/JrOkdIAAhSh9VA==}
+    requiresBuild: true
+    dependencies:
+      events-universal: 1.0.1
+      fast-fifo: 1.3.2
+      text-decoder: 1.2.3
+    transitivePeerDependencies:
+      - bare-abort-controller
+    dev: false
+    optional: true
+
   /string-width@4.2.3:
     resolution: {integrity: sha512-wKyQRQpjJ0sIp62ErSZdGsjMJWsap5oRNihHhu6G7JVO/9jIB6UyevL+tXuOqrng8j/cxKTWyWUwvSTriiZz/g==}
     engines: {node: '>=8'}
@@ -11774,6 +11704,22 @@ packages:
     dev: false
     optional: true
 
+  /tar-fs@3.1.4:
+    resolution: {integrity: sha512-S0lrlrJkynj6otwBGsd+1YHWvbgac42+LeHavSzgokehNdiRg1D4eGFDi1cceiG1fQlSTnnss+agdRQl5Bb1DA==}
+    requiresBuild: true
+    dependencies:
+      pump: 3.0.3
+      tar-stream: 3.3.0
+    optionalDependencies:
+      bare-fs: 4.8.8
+      bare-path: 3.1.3
+    transitivePeerDependencies:
+      - bare-abort-controller
+      - bare-buffer
+      - react-native-b4a
+    dev: false
+    optional: true
+
   /tar-stream@2.2.0:
     resolution: {integrity: sha512-ujeqbceABgwMZxEJnk2HDY2DlnUZ+9oEcb1KzTVfYHio0UE6dG71n60d8D2I4qNvleWrrXpmjpt7vZeF1LnMZQ==}
     engines: {node: '>=6'}
@@ -11795,6 +11741,21 @@ packages:
       streamx: 2.22.1
     dev: false
 
+  /tar-stream@3.3.0:
+    resolution: {integrity: sha512-rQZZfW2Q4YDCFJyP8KFDG+gfMzcOHaMYq0gb9jzH2gsK0P5qXVpu+UoKE1qaZcs3/R6QVkJr2228nlZoM1V5PA==}
+    requiresBuild: true
+    dependencies:
+      b4a: 1.9.1
+      bare-fs: 4.8.8
+      fast-fifo: 1.3.2
+      streamx: 2.28.1
+    transitivePeerDependencies:
+      - bare-abort-controller
+      - bare-buffer
+      - react-native-b4a
+    dev: false
+    optional: true
+
   /tar@7.4.3:
     resolution: {integrity: sha512-5S7Va8hKfV7W5U6g3aYxXmlPoZVAwUMy9AOKyF2fVuZa2UD3qZjg578OrLRt8PcNN1PleVaL/5/yYATNL0ICUw==}
     engines: {node: '>=18'}
@@ -11806,6 +11767,16 @@ packages:
       mkdirp: 3.0.1
       yallist: 5.0.0
     dev: false
+
+  /teex@1.0.1:
+    resolution: {integrity: sha512-eYE6iEI62Ni1H8oIa7KlDU6uQBtqr4Eajni3wX7rpfXD8ysFx8z0+dri+KWEPWpBsxXfxu58x/0jvTVT1ekOSg==}
+    requiresBuild: true
+    dependencies:
+      streamx: 2.28.1
+    transitivePeerDependencies:
+      - bare-abort-controller
+    dev: false
+    optional: true
 
   /terser@5.43.1:
     resolution: {integrity: sha512-+6erLbBm0+LROX2sPXlUYx/ux5PyE9K/a92Wrt6oA+WDAoFTdpHE5tCYCI5PNzq2y8df4rA+QgHLJuR4jNymsg==}
@@ -12436,17 +12407,6 @@ packages:
     hasBin: true
     dev: false
 
-  /valibot@1.1.0(typescript@5.8.3):
-    resolution: {integrity: sha512-Nk8lX30Qhu+9txPYTwM0cFlWLdPFsFr6LblzqIySfbZph9+BFsAHsNvHOymEviUepeIW6KFHzpX8TKhbptBXXw==}
-    peerDependencies:
-      typescript: '>=5'
-    peerDependenciesMeta:
-      typescript:
-        optional: true
-    dependencies:
-      typescript: 5.8.3
-    dev: false
-
   /validate-npm-package-license@3.0.4:
     resolution: {integrity: sha512-DpKm2Ui/xN7/HQKCtpZxoRWBhZ9Z0kqtygG8XCgNQ8ZlDnxuQmWhj566j8fN4Cu3/JmbhsDo7fcAJq4s9h27Ew==}
     dependencies:
@@ -12472,7 +12432,7 @@ packages:
       vite: ^2.9.0 || ^3.0.0-0 || ^4.0.0-0 || ^5.0.0-0 || ^6.0.1 || ^7.0.0-0
     dependencies:
       birpc: 2.5.0
-      vite: 7.0.5(jiti@2.4.2)(sass@1.89.2)
+      vite: 7.0.5(jiti@2.4.2)
       vite-hot-client: 2.1.0(vite@7.0.5)
     dev: false
 
@@ -12481,10 +12441,10 @@ packages:
     peerDependencies:
       vite: ^2.6.0 || ^3.0.0 || ^4.0.0 || ^5.0.0-0 || ^6.0.0-0 || ^7.0.0-0
     dependencies:
-      vite: 7.0.5(jiti@2.4.2)(sass@1.89.2)
+      vite: 7.0.5(jiti@2.4.2)
     dev: false
 
-  /vite-node@3.2.4(jiti@2.4.2)(sass@1.89.2):
+  /vite-node@3.2.4(jiti@2.4.2):
     resolution: {integrity: sha512-EbKSKh+bh1E1IFxeO0pg1n4dvoOTt0UDiXMd/qn++r98+jPO1xtJilvXldeuQ8giIB5IkpjCgMleHMNEsGH6pg==}
     engines: {node: ^18.0.0 || ^20.0.0 || >=22.0.0}
     hasBin: true
@@ -12493,7 +12453,7 @@ packages:
       debug: 4.4.1
       es-module-lexer: 1.7.0
       pathe: 2.0.3
-      vite: 7.0.5(jiti@2.4.2)(sass@1.89.2)
+      vite: 7.0.5(jiti@2.4.2)
     transitivePeerDependencies:
       - '@types/node'
       - jiti
@@ -12553,7 +12513,7 @@ packages:
       tiny-invariant: 1.3.3
       tinyglobby: 0.2.14
       typescript: 5.8.3
-      vite: 7.0.5(jiti@2.4.2)(sass@1.89.2)
+      vite: 7.0.5(jiti@2.4.2)
       vscode-uri: 3.1.0
       vue-tsc: 3.0.2(typescript@5.8.3)
     dev: false
@@ -12577,7 +12537,7 @@ packages:
       perfect-debounce: 1.0.0
       sirv: 3.0.1
       unplugin-utils: 0.2.4
-      vite: 7.0.5(jiti@2.4.2)(sass@1.89.2)
+      vite: 7.0.5(jiti@2.4.2)
       vite-dev-rpc: 1.1.0(vite@7.0.5)
     transitivePeerDependencies:
       - supports-color
@@ -12594,11 +12554,11 @@ packages:
       magic-string: 0.30.17
       pathe: 2.0.3
       source-map-js: 1.2.1
-      vite: 7.0.5(jiti@2.4.2)(sass@1.89.2)
+      vite: 7.0.5(jiti@2.4.2)
       vue: 3.5.17(typescript@5.8.3)
     dev: false
 
-  /vite@7.0.5(jiti@2.4.2)(sass@1.89.2):
+  /vite@7.0.5(jiti@2.4.2):
     resolution: {integrity: sha512-1mncVwJxy2C9ThLwz0+2GKZyEXuC3MyWtAAlNftlZZXZDP3AJt5FmwcMit/IGGaNZ8ZOB2BNO/HFUB+CpN0NQw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
@@ -12644,7 +12604,6 @@ packages:
       picomatch: 4.0.3
       postcss: 8.5.6
       rollup: 4.45.1
-      sass: 1.89.2
       tinyglobby: 0.2.14
     optionalDependencies:
       fsevents: 2.3.3

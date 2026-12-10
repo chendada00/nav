@@ -444,6 +444,8 @@ const {
 } = await useFetch<Response<PageResponse<CategoryList>>>(
   "/api/home",
   {
+    // 与 Footer 共用同一份数据，避免重复请求 /api/home
+    key: "home-navigation-data",
     onRequestError: ({ error }) => {
       toast.add({
         title: "请求失败.",

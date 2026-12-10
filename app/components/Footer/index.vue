@@ -58,10 +58,11 @@ import type {
   Response,
 } from '~/lib/type'
 
+// 与首页共用同一个请求缓存，避免 SSR / 客户端重复请求 /api/home
 const { data } = await useFetch<Response<PageResponse<CategoryList>>>(
   '/api/home',
   {
-    key: 'footer-navigation-stats',
+    key: 'home-navigation-data',
   },
 )
 
