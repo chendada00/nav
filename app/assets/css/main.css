@@ -384,22 +384,28 @@ html.dark .category-count {
     0 3px 10px rgba(0, 0, 0, 0.18);
 }
 
-/* 分类延伸线：柔和贝塞尔曲线，默认隐藏，hover 时从左向右描绘 */
+/* 分类延伸线：固定波长平铺的对称波浪，弧度不随容器宽度被拉平。
+   默认隐藏，hover 时从左向右描绘并自然淡出到右侧。 */
 .category-divider {
   position: relative;
 
   flex: 1;
   min-width: 40px;
-  height: 16px;
+  height: 18px;
   margin-left: 4px;
 
-  /* 曲线本体：一条从粗到细、微微起伏的贝塞尔路径 */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 16' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%237c3aed' stop-opacity='0.55'/%3E%3Cstop offset='0.55' stop-color='%233b82f6' stop-opacity='0.32'/%3E%3Cstop offset='1' stop-color='%233b82f6' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 9 C 90 2, 150 14, 230 7 S 350 3, 400 8' fill='none' stroke='url(%23g)' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-  background-position: center;
+  /* 一个完整波长 160px、上下对称的 S 形曲线。
+     平铺而非拉伸：宽屏也不会被拉成直线；首尾同高、上下对称，不会显歪。 */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='18' viewBox='0 0 160 18'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='0.5' stop-color='%2338bdf8'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 9 C 20 2, 60 2, 80 9 S 140 16, 160 9' fill='none' stroke='url(%23g)' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 160px 18px;
+  background-position: left center;
 
-  /* 用 clip-path 从左到右揭示，曲线不会被压扁 */
+  /* 整条线自左向右淡出，平铺的每一段之间不会显出深浅断层 */
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 58%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 58%, transparent 100%);
+
+  /* 用 clip-path 从左到右揭示 */
   clip-path: inset(0 100% 0 0);
   opacity: 0;
 
@@ -409,7 +415,7 @@ html.dark .category-count {
 }
 
 html.dark .category-divider {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 16' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23a78bfa' stop-opacity='0.7'/%3E%3Cstop offset='0.55' stop-color='%2360a5fa' stop-opacity='0.38'/%3E%3Cstop offset='1' stop-color='%2360a5fa' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 9 C 90 2, 150 14, 230 7 S 350 3, 400 8' fill='none' stroke='url(%23g)' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='18' viewBox='0 0 160 18'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23c4b5fd'/%3E%3Cstop offset='0.5' stop-color='%237dd3fc'/%3E%3Cstop offset='1' stop-color='%23c4b5fd'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 9 C 20 2, 60 2, 80 9 S 140 16, 160 9' fill='none' stroke='url(%23g)' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 /* 曲线上的流光点：hover 时顺着曲线从左滑向右 */
@@ -434,14 +440,37 @@ html.dark .category-divider {
   opacity: 0;
 }
 
+/* 流光点顺着波浪上下起伏滑向右侧，与曲线弧度呼应 */
 @keyframes divider-shine {
   0% {
     left: 0;
     transform: translate(-50%, -50%) scale(0.6);
     opacity: 0;
   }
-  20% {
+  15% {
+    left: 15%;
+    transform: translate(-50%, calc(-50% - 3px)) scale(1);
     opacity: 1;
+  }
+  30% {
+    left: 30%;
+    transform: translate(-50%, calc(-50% - 6px)) scale(1);
+    opacity: 1;
+  }
+  50% {
+    left: 50%;
+    transform: translate(-50%, calc(-50% + 6px)) scale(1);
+    opacity: 1;
+  }
+  70% {
+    left: 70%;
+    transform: translate(-50%, calc(-50% - 6px)) scale(1);
+    opacity: 1;
+  }
+  85% {
+    left: 85%;
+    transform: translate(-50%, calc(-50% + 3px)) scale(1);
+    opacity: 0.85;
   }
   100% {
     left: 100%;

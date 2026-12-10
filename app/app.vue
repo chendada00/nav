@@ -12,6 +12,25 @@
       <span class="aurora aurora--teal" />
       <span class="bg-halo" />
 
+      <!-- 彩色柔光圆：宽松分散，数量随设备宽度自适应（见 CSS 媒体查询） -->
+      <div class="bg-discs">
+        <span
+          v-for="(disc, i) in discs"
+          :key="i"
+          class="bg-disc"
+          :style="{
+            top: disc.top,
+            left: disc.left,
+            '--disc-size': disc.size,
+            '--disc-rgb': disc.rgb,
+            '--disc-alpha': disc.alpha,
+            '--disc-depth': disc.depth,
+            '--disc-duration': `${disc.duration}s`,
+            '--disc-delay': `${disc.delay}s`,
+          }"
+        />
+      </div>
+
       <span
         v-for="(orb, i) in orbs"
         :key="i"
@@ -61,6 +80,21 @@ const orbs = [
   { top: "58%", left: "90%", size: 15, tone: "blue", depth: 28, floatX: -16, floatY: -26, floatScale: 1.4, duration: 20, delay: 0.5 },
   { top: "90%", left: "20%", size: 12, tone: "teal", depth: 16, floatX: 22, floatY: -18, floatScale: 1.0, duration: 13, delay: 3.0 },
   { top: "42%", left: "52%", size: 9, tone: "rose", depth: 10, floatX: -14, floatY: 22, floatScale: 1.5, duration: 11, delay: 1.9 },
+];
+
+/** 彩色柔光圆：色相更丰富，位置宽松分散（四角优先，逐级向内填充）。
+ *  实际展示数量由 CSS 按设备宽度控制，窄屏 4 / 平板 6 / 桌面 8 / 宽屏 10。 */
+const discs = [
+  { top: "16%", left: "16%", size: 26, rgb: "251, 191, 36",  alpha: 0.26, depth: 8,  duration: 38, delay: 0 }, // 琥珀
+  { top: "18%", left: "82%", size: 23, rgb: "52, 211, 153",  alpha: 0.24, depth: 12, duration: 44, delay: 3 }, // 薄荷绿
+  { top: "80%", left: "18%", size: 25, rgb: "251, 113, 133", alpha: 0.24, depth: 10, duration: 40, delay: 6 }, // 珊瑚粉
+  { top: "80%", left: "80%", size: 27, rgb: "56, 189, 248",  alpha: 0.24, depth: 9,  duration: 46, delay: 2 }, // 天蓝
+  { top: "48%", left: "12%", size: 22, rgb: "250, 204, 21",  alpha: 0.18, depth: 6,  duration: 42, delay: 9 }, // 淡金
+  { top: "50%", left: "88%", size: 20, rgb: "217, 70, 239",  alpha: 0.20, depth: 11, duration: 36, delay: 4 }, // 品红
+  { top: "14%", left: "49%", size: 21, rgb: "34, 211, 238",  alpha: 0.20, depth: 13, duration: 48, delay: 7 }, // 青
+  { top: "86%", left: "50%", size: 24, rgb: "249, 115, 22",  alpha: 0.20, depth: 8,  duration: 41, delay: 1 }, // 橙
+  { top: "34%", left: "36%", size: 19, rgb: "167, 139, 250", alpha: 0.20, depth: 12, duration: 39, delay: 5 }, // 淡紫
+  { top: "64%", left: "64%", size: 23, rgb: "20, 184, 166",  alpha: 0.18, depth: 7,  duration: 45, delay: 8 }, // 绿松石
 ];
 
 /** 背景容器：CSS 变量只写在这一层，避免污染 documentElement
@@ -454,6 +488,91 @@ html.dark .bg-halo {
   }
 }
 
+/* =========================================
+   彩色柔光圆：给极光背景补上更多色相，位置宽松分散不拥挤。
+   数量随设备宽度自适应：窄屏 4 → 6 → 8 → 10；被隐藏的圆
+   display:none，不产生任何绘制开销。
+   纯 radial-gradient + transform 动画，无 blur / blend / will-change，
+   与上一轮性能优化的约束保持一致。
+   ========================================= */
+.bg-discs {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.bg-disc {
+  position: absolute;
+  display: block;
+
+  width: clamp(150px, calc(var(--disc-size, 24) * 1vmin), 320px);
+  height: clamp(150px, calc(var(--disc-size, 24) * 1vmin), 320px);
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(var(--disc-rgb), var(--disc-alpha, 0.22)) 0%,
+    rgba(var(--disc-rgb), 0.08) 46%,
+    transparent 72%
+  );
+
+  /* translate 同时承担「自身居中」与「鼠标视差」，
+     与 transform 的漂浮动画互不干扰（两个独立属性可叠加） */
+  translate:
+    calc(-50% + var(--pointer-x, 0) * var(--disc-depth, 8) * 1px)
+    calc(-50% + var(--pointer-y, 0) * var(--disc-depth, 8) * 1px);
+
+  transform: translate3d(0, 0, 0) scale(1);
+  animation: disc-float var(--disc-duration, 40s) ease-in-out infinite alternate;
+  animation-delay: var(--disc-delay, 0s);
+  backface-visibility: hidden;
+}
+
+html.dark .bg-disc {
+  opacity: 0.6;
+}
+
+@keyframes disc-float {
+  from {
+    transform: translate3d(-2vw, 1vh, 0) scale(0.9);
+  }
+  to {
+    transform: translate3d(3vw, -3vh, 0) scale(1.12);
+  }
+}
+
+/* 按设备宽度决定展示数量：屏幕越宽，补进来的圆越多，始终留足间距 */
+.bg-disc:nth-child(n + 5) {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .bg-disc:nth-child(n + 5) {
+    display: block;
+  }
+
+  .bg-disc:nth-child(n + 7) {
+    display: none;
+  }
+}
+
+@media (min-width: 1280px) {
+  .bg-disc:nth-child(n + 7) {
+    display: block;
+  }
+
+  .bg-disc:nth-child(n + 9) {
+    display: none;
+  }
+}
+
+@media (min-width: 1600px) {
+  .bg-disc:nth-child(n + 9) {
+    display: block;
+  }
+}
+
 /* 漂浮光点：数量更多，自动漂浮 + 鼠标视差跟随（轨迹随鼠标变化）。
    radial-gradient 已足够柔和，无需 filter；视差由 rAF 直接插值，
    不再叠加 CSS transition（两者同时做插值会造成重复计算）。 */
@@ -602,6 +721,7 @@ html.dark .bg-noise {
 @media (prefers-reduced-motion: reduce) {
   .aurora,
   .bg-halo,
+  .bg-disc,
   .bg-orb,
   .bg-grid {
     animation: none !important;
@@ -610,6 +730,11 @@ html.dark .bg-noise {
   .bg-orb {
     translate: 0 0 !important;
     transition: none !important;
+  }
+
+  /* 光圆仍需保持居中，只去掉视差偏移 */
+  .bg-disc {
+    translate: -50% -50% !important;
   }
 
   .page-enter-active,
