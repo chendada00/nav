@@ -2,6 +2,7 @@
 <template>
   <div class="app-root">
     <div
+      ref="backgroundEl"
       class="site-background"
       aria-hidden="true"
     >
@@ -62,26 +63,47 @@ const orbs = [
   { top: "42%", left: "52%", size: 9, tone: "rose", depth: 10, floatX: -14, floatY: 22, floatScale: 1.5, duration: 11, delay: 1.9 },
 ];
 
-/** 鼠标视差目标与当前值（平滑插值用） */
-const pointer = ref({ x: 0, y: 0 });
-const smooth = ref({ x: 0, y: 0 });
+/** 背景容器：CSS 变量只写在这一层，避免污染 documentElement
+ *  导致整棵文档树每帧样式失效重算 */
+const backgroundEl = ref<HTMLElement | null>(null);
+
+/** 鼠标视差目标值与当前值（平滑插值用），均为普通数值，不触发响应式更新 */
+let targetX = 0;
+let targetY = 0;
+let currentX = 0;
+let currentY = 0;
 let rafId = 0;
 let reduceMotion = false;
 
 function onPointerMove(e: PointerEvent) {
-  if (reduceMotion) return;
+  if (reduceMotion || !backgroundEl.value) return;
   // 归一化到 -1 ~ 1
-  pointer.value.x = (e.clientX / window.innerWidth - 0.5) * 2;
-  pointer.value.y = (e.clientY / window.innerHeight - 0.5) * 2;
+  targetX = (e.clientX / window.innerWidth - 0.5) * 2;
+  targetY = (e.clientY / window.innerHeight - 0.5) * 2;
+  // 仅在尚未运行时启动循环，避免重复 rAF
+  if (!rafId) rafId = requestAnimationFrame(animate);
 }
 
 function animate() {
+  const el = backgroundEl.value;
+  if (!el) {
+    rafId = 0;
+    return;
+  }
+
   // 线性插值，让光点跟随鼠标有惯性、轨迹更柔和
-  smooth.value.x += (pointer.value.x - smooth.value.x) * 0.045;
-  smooth.value.y += (pointer.value.y - smooth.value.y) * 0.045;
-  const root = document.documentElement;
-  root.style.setProperty("--pointer-x", smooth.value.x.toFixed(4));
-  root.style.setProperty("--pointer-y", smooth.value.y.toFixed(4));
+  currentX += (targetX - currentX) * 0.09;
+  currentY += (targetY - currentY) * 0.09;
+
+  // 只更新背景子树上的变量，光点继承即可
+  el.style.setProperty("--pointer-x", currentX.toFixed(3));
+  el.style.setProperty("--pointer-y", currentY.toFixed(3));
+
+  // 收敛后停止循环，静止时完全不占用 CPU/GPU
+  if (Math.abs(targetX - currentX) < 0.001 && Math.abs(targetY - currentY) < 0.001) {
+    rafId = 0;
+    return;
+  }
   rafId = requestAnimationFrame(animate);
 }
 
@@ -89,7 +111,6 @@ onMounted(() => {
   reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduceMotion) {
     window.addEventListener("pointermove", onPointerMove, { passive: true });
-    rafId = requestAnimationFrame(animate);
   }
 });
 
@@ -155,6 +176,10 @@ html.dark .app-root {
   overflow: hidden;
   pointer-events: none;
 
+  /* 把背景层的布局/绘制完全隔离，内部动画不会触发主文档重排或重绘 */
+  contain: layout paint style;
+  isolation: isolate;
+
   background-color: #f5f2fb;
   background-image:
     radial-gradient(
@@ -200,10 +225,13 @@ html.dark .site-background {
   display: block;
 
   border-radius: 50%;
-  filter: blur(66px);
 
-  opacity: 0.9;
+  /* 不再使用 filter: blur()：radial-gradient 本身已是平滑过渡，
+     大面积高斯卷积在每帧 transform 动画时会被反复重算，代价极高。
+     改用更宽的渐变色标实现同等柔和度，纯合成层动画由 GPU 直接处理。 */
+  opacity: 0.82;
   will-change: transform;
+  backface-visibility: hidden;
 }
 
 html.dark .aurora {
@@ -362,32 +390,46 @@ html.dark .aurora--teal {
   }
 }
 
-/* 缓慢旋转的锥形光晕：让背景整体持续流动 */
+/* 缓慢旋转的锥形光晕：让背景整体持续流动。
+   用径向遮罩代替 filter: blur() 做边缘柔化——超大元素上的高斯模糊
+   配合逐帧旋转会造成持续的滤镜重算，是背景里最昂贵的一层。
+   遮罩与 transform 旋转都由合成器处理，开销极低。 */
 .bg-halo {
   position: absolute;
   top: 50%;
   left: 50%;
 
-  width: 150vmax;
-  height: 150vmax;
-  margin: -75vmax 0 0 -75vmax;
+  width: 90vmax;
+  height: 90vmax;
+  margin: -45vmax 0 0 -45vmax;
 
   border-radius: 50%;
-  filter: blur(90px);
 
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
-    rgba(167, 116, 255, 0.16) 55deg,
+    rgba(167, 116, 255, 0.18) 55deg,
     transparent 115deg,
-    rgba(96, 165, 250, 0.16) 195deg,
+    rgba(96, 165, 250, 0.18) 195deg,
     transparent 255deg,
-    rgba(244, 114, 182, 0.13) 315deg,
+    rgba(244, 114, 182, 0.15) 315deg,
     transparent 360deg
   );
 
+  mask-image: radial-gradient(
+    circle at 50% 50%,
+    #000 0%,
+    rgba(0, 0, 0, 0.65) 40%,
+    transparent 72%
+  );
+  -webkit-mask-image: radial-gradient(
+    circle at 50% 50%,
+    #000 0%,
+    rgba(0, 0, 0, 0.65) 40%,
+    transparent 72%
+  );
+
   opacity: 0.75;
-  will-change: transform;
 
   animation: halo-spin 44s linear infinite;
 }
@@ -412,26 +454,26 @@ html.dark .bg-halo {
   }
 }
 
-/* 漂浮光点：数量更多，自动漂浮 + 鼠标视差跟随（轨迹随鼠标变化） */
+/* 漂浮光点：数量更多，自动漂浮 + 鼠标视差跟随（轨迹随鼠标变化）。
+   radial-gradient 已足够柔和，无需 filter；视差由 rAF 直接插值，
+   不再叠加 CSS transition（两者同时做插值会造成重复计算）。 */
 .bg-orb {
   position: absolute;
 
   display: block;
 
   border-radius: 50%;
-  filter: blur(1px);
 
   opacity: 0.6;
 
   /* translate 用于鼠标视差，transform 用于自动漂浮，两者可叠加 */
   translate: calc(var(--pointer-x, 0) * var(--depth) * 1px)
     calc(var(--pointer-y, 0) * var(--depth) * 1px);
-  transition: translate 260ms ease-out;
 
   transform: translate3d(0, 0, 0) scale(1);
   animation: orb-float var(--float-duration, 14s) ease-in-out infinite alternate;
   animation-delay: var(--float-delay, 0s);
-  will-change: transform, translate;
+  backface-visibility: hidden;
 }
 
 .bg-orb--violet {
@@ -513,7 +555,6 @@ html.dark .bg-orb {
   );
 
   opacity: 0.7;
-  will-change: transform;
 
   animation: grid-drift 30s linear infinite;
 }
@@ -549,12 +590,13 @@ html.dark .bg-grid {
 
   background-size: 180px 180px;
 
-  opacity: 0.16;
-  mix-blend-mode: soft-light;
+  /* 不使用 mix-blend-mode：混合模式会强制整层离屏合成并逐像素混合。
+     直接以更低透明度叠加即可获得同等细腻的颗粒感。 */
+  opacity: 0.05;
 }
 
 html.dark .bg-noise {
-  opacity: 0.11;
+  opacity: 0.07;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -575,4 +617,5 @@ html.dark .bg-noise {
     transition: none;
   }
 }
+
 </style>

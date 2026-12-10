@@ -13,12 +13,14 @@
 }
 
 :root {
-  /* 液态玻璃：极低透明度底色 + 背景虚化 + 饱和增强，让背后光点透出来 */
+  /* 液态玻璃：半透明底 + 高光/阴影折射。
+     卡片不再使用 backdrop-filter（184 张卡片会形成等量实时模糊层），
+     背景光点因此能直接透出，同时省掉移动 GPU 上最昂贵的一层开销。 */
   --nav-card-bg: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.30) 0%,
-    rgba(255, 255, 255, 0.12) 48%,
-    rgba(237, 233, 255, 0.16) 100%
+    rgba(255, 255, 255, 0.46) 0%,
+    rgba(255, 255, 255, 0.26) 48%,
+    rgba(237, 233, 255, 0.30) 100%
   );
   --nav-card-border: rgba(255, 255, 255, 0.5);
   --nav-card-shadow:
@@ -30,6 +32,19 @@
   /* 低模糊 + 高饱和：光点清晰可见，色彩鲜活 */
   --nav-card-blur: 10px;
   --nav-card-saturation: 185%;
+
+  /* 折射高光合并进卡片背景，省掉每张卡片一个伪元素绘制层 */
+  --nav-card-highlight:
+    radial-gradient(
+      circle at 14% -8%,
+      rgba(255, 255, 255, 0.5),
+      transparent 44%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.16),
+      transparent 42%
+    );
 
   --glass-tint: rgba(124, 58, 237, 0.10);
   --glass-highlight: rgba(255, 255, 255, 0.92);
@@ -67,6 +82,18 @@ html.dark {
 
   --nav-card-blur: 12px;
   --nav-card-saturation: 170%;
+
+  --nav-card-highlight:
+    radial-gradient(
+      circle at 14% -8%,
+      rgba(226, 232, 240, 0.14),
+      transparent 46%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(196, 181, 253, 0.08),
+      transparent 42%
+    );
 
   --glass-tint: rgba(139, 92, 246, 0.16);
   --glass-highlight: rgba(233, 213, 255, 0.34);
@@ -132,20 +159,28 @@ html {
    ========================================= */
 
 @layer components {
-  /* 通用液态玻璃面板：站点卡片、后台面板、登录卡片共用 */
-  .card-base,
+  /* 站点卡片：首页可多达上百张，禁用 backdrop-filter 以免形成等量实时模糊层。
+     玻璃质感改由半透明渐变底 + 内高光 + 柔和阴影折射呈现。 */
+  .card-base {
+    @apply relative rounded-xl border p-4 transition-all;
+    background: var(--nav-card-bg);
+    border-color: var(--nav-card-border);
+    box-shadow: var(--nav-card-shadow);
+
+    transition-duration: 420ms;
+    transition-timing-function: var(--nav-motion);
+  }
+
+  /* 全站唯一的面板（后台、登录等）才保留轻度磨砂，作为液态玻璃质感；
+     数量个位数，且只做纯 blur，不叠加 saturate 滤镜链 */
   .glass-panel {
     @apply relative rounded-xl border p-4 transition-all;
     background: var(--nav-card-bg);
     border-color: var(--nav-card-border);
     box-shadow: var(--nav-card-shadow);
 
-    -webkit-backdrop-filter:
-      blur(var(--nav-card-blur))
-      saturate(var(--nav-card-saturation));
-    backdrop-filter:
-      blur(var(--nav-card-blur))
-      saturate(var(--nav-card-saturation));
+    -webkit-backdrop-filter: blur(var(--nav-card-blur));
+    backdrop-filter: blur(var(--nav-card-blur));
 
     transition-duration: 420ms;
     transition-timing-function: var(--nav-motion);
@@ -155,9 +190,6 @@ html {
     @apply rounded-lg border p-4;
     background: rgba(255, 255, 255, 0.42);
     border-color: rgba(255, 255, 255, 0.62);
-
-    -webkit-backdrop-filter: blur(12px) saturate(150%);
-    backdrop-filter: blur(12px) saturate(150%);
   }
 
   html.dark .inner-card {
@@ -244,9 +276,6 @@ html.dark .category-heading {
     0 1px 0 rgba(255, 255, 255, 0.95) inset,
     0 4px 12px rgba(109, 40, 217, 0.12);
 
-  -webkit-backdrop-filter: blur(12px) saturate(170%);
-  backdrop-filter: blur(12px) saturate(170%);
-
   transition:
     transform 460ms var(--nav-motion),
     border-radius 400ms ease,
@@ -330,9 +359,6 @@ html.dark .category-heading .category-title {
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.9) inset,
     0 3px 8px rgba(109, 40, 217, 0.10);
-
-  -webkit-backdrop-filter: blur(10px) saturate(165%);
-  backdrop-filter: blur(10px) saturate(165%);
 
   font-size: 11px;
   font-weight: 700;
@@ -453,9 +479,6 @@ html.dark .category-divider {
 
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset;
 
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-
   transition:
     transform 460ms var(--nav-motion),
     color 380ms ease,
@@ -511,20 +534,12 @@ html.dark .category-chevron {
 
   border-radius: 18px;
 
-  -webkit-backdrop-filter:
-    blur(var(--nav-card-blur))
-    saturate(var(--nav-card-saturation));
-  backdrop-filter:
-    blur(var(--nav-card-blur))
-    saturate(var(--nav-card-saturation));
-
   box-shadow: var(--nav-card-shadow);
 
-  transform: translate3d(0, 0, 0);
-
-  /* 无边框：玻璃质感完全靠底色、模糊与高光呈现 */
+  /* 无边框：玻璃质感靠半透明底、内高光与柔和阴影呈现。
+     高光直接叠在背景渐变上，不再额外生成 184 个 ::before 绘制层。 */
   border: 0;
-  background: var(--nav-card-bg);
+  background: var(--nav-card-highlight), var(--nav-card-bg);
 
   transition:
     transform 280ms ease,
@@ -536,50 +551,11 @@ html.dark .nav-card.card-base {
   box-shadow: var(--nav-card-shadow);
 }
 
-/* 折射高光：让玻璃厚度与背景色彩可见 */
-.nav-card.card-base::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-
-  border-radius: inherit;
-  pointer-events: none;
-
-  background:
-    radial-gradient(
-      circle at 14% -8%,
-      rgba(255, 255, 255, 0.68),
-      transparent 44%
-    ),
-    linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.22),
-      transparent 42%
-    );
-
-  opacity: 0.72;
-  transition: opacity 320ms ease;
-}
-
-html.dark .nav-card.card-base::before {
-  background:
-    radial-gradient(
-      circle at 14% -8%,
-      rgba(226, 232, 240, 0.20),
-      transparent 46%
-    ),
-    linear-gradient(
-      145deg,
-      rgba(196, 181, 253, 0.10),
-      transparent 42%
-    );
-  opacity: 0.85;
-}
-
-/* 液态扫光：悬停/划过时高光带掠过卡片表面 */
+/* 液态扫光：悬停/划过时高光带掠过卡片表面。
+   默认不生成伪元素（避免上百张卡片各自常驻一个绘制层），
+   仅在悬停时才创建，动画结束后自动释放。 */
 .nav-card.card-base::after {
-  content: "";
+  content: none;
   position: absolute;
   z-index: 3;
   inset: 0;
@@ -658,7 +634,7 @@ html.dark .nav-card.card-base::after {
 
 @media (hover: hover) and (pointer: fine) {
   .nav-card.card-base:hover {
-    background: var(--nav-card-hover-bg);
+    background: var(--nav-card-highlight), var(--nav-card-hover-bg);
 
     box-shadow: var(--nav-card-hover-shadow);
 
@@ -666,12 +642,9 @@ html.dark .nav-card.card-base::after {
     transform: none;
   }
 
-  .nav-card.card-base:hover::before {
-    opacity: 1;
-  }
-
-  /* 每次划入都播放一次高光掠过 */
+  /* 每次划入都播放一次高光掠过，仅此时才创建扫光层 */
   .nav-card.card-base:hover::after {
+    content: "";
     animation: glass-sheen-sweep 950ms cubic-bezier(0.25, 0.6, 0.3, 1);
   }
 
@@ -718,7 +691,6 @@ html.dark .nav-card.card-base::after {
 /* 减少动态效果 */
 @media (prefers-reduced-motion: reduce) {
   .nav-card.card-base,
-  .nav-card.card-base::before,
   .nav-card.card-base::after,
   .nav-card.card-base img,
   .nav-card .nav-card-title {
@@ -741,17 +713,16 @@ html.dark .nav-card.card-base::after {
 header.sticky {
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.72),
-    rgba(243, 240, 253, 0.52)
+    rgba(248, 246, 253, 0.94),
+    rgba(243, 240, 253, 0.86)
   );
   border-bottom: 1px solid rgba(255, 255, 255, 0.68);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.85) inset,
     0 8px 30px rgba(76, 29, 149, 0.08);
 
-  -webkit-backdrop-filter: blur(24px) saturate(170%);
-  backdrop-filter: blur(24px) saturate(170%);
-
+  /* 顶栏随页面滚动，backdrop-filter 会导致每帧重采样背后内容。
+     改用不透明渐变底 + 阴影，视觉一致且滚动零重算。 */
   transition:
     background-color 450ms ease,
     border-color 450ms ease,
@@ -761,16 +732,13 @@ header.sticky {
 html.dark header.sticky {
   background: linear-gradient(
     180deg,
-    rgba(38, 34, 58, 0.78),
-    rgba(20, 19, 33, 0.66)
+    rgba(38, 34, 58, 0.94),
+    rgba(20, 19, 33, 0.88)
   );
   border-bottom-color: rgba(196, 181, 253, 0.18);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.10) inset,
     0 8px 30px rgba(0, 0, 0, 0.2);
-
-  -webkit-backdrop-filter: blur(24px) saturate(150%);
-  backdrop-filter: blur(24px) saturate(150%);
 }
 
 footer a,
@@ -831,11 +799,6 @@ html.dark footer > div > div:first-child a:hover {
     padding: 15px;
     border-radius: 15px;
   }
-
-  /* 移动设备不播放横向扫光 */
-  .nav-card.card-base::before {
-    display: none;
-  }
 }
 
 /* =========================================
@@ -875,23 +838,20 @@ html.dark footer > div > div:first-child a:hover {
 
   background: linear-gradient(
     0deg,
-    rgba(255, 255, 255, 0.72),
-    rgba(243, 240, 253, 0.48)
+    rgba(255, 255, 255, 0.92),
+    rgba(243, 240, 253, 0.82)
   );
   border-top: 1px solid rgba(255, 255, 255, 0.62);
 
   box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.8) inset;
-
-  -webkit-backdrop-filter: blur(22px) saturate(165%);
-  backdrop-filter: blur(22px) saturate(165%);
 }
 
 html.dark .site-footer {
   color: #a9a5bb;
   background: linear-gradient(
     0deg,
-    rgba(38, 34, 58, 0.76),
-    rgba(20, 19, 33, 0.58)
+    rgba(38, 34, 58, 0.92),
+    rgba(20, 19, 33, 0.84)
   );
   border-top-color: rgba(196, 181, 253, 0.16);
   box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.08) inset;
@@ -1231,12 +1191,8 @@ html.dark .site-desc-text {
   border-color: var(--nav-card-border);
   box-shadow: var(--nav-card-shadow);
 
-  -webkit-backdrop-filter:
-    blur(var(--nav-card-blur))
-    saturate(var(--nav-card-saturation));
-  backdrop-filter:
-    blur(var(--nav-card-blur))
-    saturate(var(--nav-card-saturation));
+  -webkit-backdrop-filter: blur(var(--nav-card-blur));
+  backdrop-filter: blur(var(--nav-card-blur));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1244,3 +1200,4 @@ html.dark .site-desc-text {
     animation: none !important;
   }
 }
+

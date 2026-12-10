@@ -833,8 +833,8 @@ html.dark .site-health-corner--unknown:focus-visible .site-health-corner__triang
     0 12px 34px rgba(76, 29, 149, 0.16),
     0 3px 10px rgba(15, 23, 42, 0.06);
 
-  -webkit-backdrop-filter: blur(18px) saturate(145%);
-  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 
   line-height: 1.5;
   text-align: left;

@@ -421,8 +421,7 @@ onBeforeUnmount(() => {
   justify-content: center;
   overflow-y: auto;
   padding: min(12vh, 96px) 16px 24px;
-  background: rgb(15 23 42 / 42%);
-  backdrop-filter: blur(8px);
+  background: rgb(15 23 42 / 55%);
 }
 
 .site-search-dialog {
