@@ -820,14 +820,18 @@ html.dark .site-health-corner--unknown:focus-visible .site-health-corner__triang
 
   color: #334155;
 
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid rgba(148, 163, 184, 0.20);
-  border-radius: 14px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.88),
+    rgba(237, 233, 255, 0.72)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 16px;
 
   box-shadow:
-    0 12px 34px rgba(15, 23, 42, 0.12),
-    0 3px 10px rgba(15, 23, 42, 0.045),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    0 1px 0 rgba(255, 255, 255, 0.92) inset,
+    0 12px 34px rgba(76, 29, 149, 0.16),
+    0 3px 10px rgba(15, 23, 42, 0.06);
 
   -webkit-backdrop-filter: blur(18px) saturate(145%);
   backdrop-filter: blur(18px) saturate(145%);
@@ -845,13 +849,17 @@ html.dark .site-health-corner--unknown:focus-visible .site-health-corner__triang
 html.dark .site-health-popover {
   color: #e2e8f0;
 
-  background: rgba(30, 29, 45, 0.96);
-  border-color: rgba(167, 139, 250, 0.19);
+  background: linear-gradient(
+    145deg,
+    rgba(48, 43, 70, 0.92),
+    rgba(30, 29, 45, 0.86)
+  );
+  border-color: rgba(196, 181, 253, 0.24);
 
   box-shadow:
-    0 14px 36px rgba(0, 0, 0, 0.28),
-    0 3px 10px rgba(0, 0, 0, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+    0 1px 0 rgba(255, 255, 255, 0.14) inset,
+    0 14px 36px rgba(0, 0, 0, 0.32),
+    0 3px 10px rgba(0, 0, 0, 0.14);
 }
 
 /* 弹出动画 */

@@ -1,5 +1,5 @@
 <template>
-  <UCard variant="subtle">
+  <UCard variant="subtle" class="glass-panel">
     <UTabs v-model="activeTab" :items="items" class="w-full" color="neutral" :unmount-on-hide="false">
       <template #categorys>
         <Categorys />
