@@ -58,7 +58,7 @@
           >
             <div
               class="nav-card card-base group relative h-full cursor-pointer"
-              @click="handleClick(child)"
+              @click="handleClick(child, $event)"
             >
               <div class="flex flex-col gap-3">
                 <div class="flex gap-2 items-center">
@@ -689,9 +689,84 @@ onUnmounted(() => {
   descriptionElements.clear();
 });
 
-const handleClick = (record: WebsiteList) => {
-  window.open(record.url, "_blank", "noopener,noreferrer");
+/** 点击站点卡片：先播放 0.5s 光圈涟漪，再在新标签打开链接。
+ *  不在点击瞬间同步开窗：那会立刻抢走焦点，用户看不到动画。
+ *  0.5s 后若被浏览器弹窗拦截（返回 null），降级为当前页跳转，保证点击始终有结果。 */
+const handleClick = (record: WebsiteList, event?: MouseEvent) => {
+  const url = record.url;
+  if (!url) return;
+
+  // 尊重系统「减少动效」：不播动画，直接跳转
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    window.open(url, "_blank", "noopener,noreferrer");
+    return;
+  }
+
+  playRipple((event?.currentTarget as HTMLElement | null) ?? null, event);
+
+  window.setTimeout(() => {
+    const win = window.open(url, "_blank");
+    if (win) {
+      // 等价于 noopener，防止新页面通过 opener 反向操纵本站
+      win.opener = null;
+    } else {
+      window.location.href = url;
+    }
+  }, 500);
 };
+
+/** 光圈涟漪：从点击点扩散的柔光圆环，卡片轻微收缩后柔和复原 */
+function playRipple(card: HTMLElement | null, event?: MouseEvent) {
+  if (!card) return;
+
+  const rect = card.getBoundingClientRect();
+  const x = event ? event.clientX - rect.left : rect.width / 2;
+  const y = event ? event.clientY - rect.top : rect.height / 2;
+  // 取对角线长度，保证圆环扩散到最大时能覆盖整张卡片
+  const size = Math.hypot(rect.width, rect.height) * 2;
+
+  const ripple = document.createElement("span");
+  // 全部写成 inline 样式：卡片存在 `.nav-card.card-base > *` 规则会把
+  // 动态插入的子元素改成 position:relative，inline 优先级最高可避免被覆盖
+  ripple.style.cssText = [
+    "position:absolute",
+    "z-index:4",
+    `left:${x}px`,
+    `top:${y}px`,
+    `width:${size}px`,
+    `height:${size}px`,
+    `margin-left:${-size / 2}px`,
+    `margin-top:${-size / 2}px`,
+    "border-radius:50%",
+    "border:2px solid rgba(255,255,255,0.92)",
+    "background:radial-gradient(circle, rgba(196,181,253,0.36), rgba(96,165,250,0.12) 52%, transparent 72%)",
+    "box-shadow:0 0 0 1px rgba(139,92,246,0.24) inset",
+    "pointer-events:none",
+    "will-change:transform,opacity",
+  ].join(";");
+  card.appendChild(ripple);
+
+  const anim = ripple.animate(
+    [
+      { opacity: 0.9, transform: "scale(0.16)" },
+      { opacity: 0, transform: "scale(1)" },
+    ],
+    { duration: 500, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+  );
+  // 元素随动画结束移除，不留下常驻合成层
+  anim.onfinish = () => ripple.remove();
+  anim.oncancel = () => ripple.remove();
+
+  // 链接在新标签打开，当前页卡片不消失：轻缩、微暗后柔和复原
+  card.animate(
+    [
+      { opacity: 1, transform: "scale(1)" },
+      { opacity: 0.72, transform: "scale(0.975)", offset: 0.55 },
+      { opacity: 1, transform: "scale(1)" },
+    ],
+    { duration: 500, easing: "ease-out" },
+  );
+}
 
 definePageMeta({
   title: "拾光导航 | nav-station",
