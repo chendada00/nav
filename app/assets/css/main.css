@@ -251,7 +251,7 @@ html.dark .category-heading {
   transform: scale(0.997);
 }
 
-/* 分类图标：小型液态玻璃基座 */
+/* 分类图标：柔和的淡紫圆角基座，去掉厚重玻璃高光 */
 .category-icon-wrap {
   display: inline-flex;
   flex: 0 0 40px;
@@ -261,41 +261,23 @@ html.dark .category-heading {
   width: 40px;
   height: 40px;
 
-  color: #6d28d9;
+  color: #7c5cc4;
 
-  border: 1px solid rgba(255, 255, 255, 0.82);
-  border-radius: 13px;
+  border: 1px solid rgba(124, 92, 196, 0.12);
+  border-radius: 12px;
 
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.82),
-    rgba(221, 214, 254, 0.52)
-  );
-
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.95) inset,
-    0 4px 12px rgba(109, 40, 217, 0.12);
+  background: rgba(167, 139, 250, 0.11);
 
   transition:
     transform 460ms var(--nav-motion),
-    border-radius 400ms ease,
-    box-shadow 420ms ease,
     background 420ms ease;
 }
 
 html.dark .category-icon-wrap {
-  color: #d2c4ff;
-  border-color: rgba(196, 181, 253, 0.28);
+  color: #c4b2f5;
+  border-color: rgba(196, 181, 253, 0.14);
 
-  background: linear-gradient(
-    145deg,
-    rgba(109, 40, 217, 0.42),
-    rgba(59, 130, 246, 0.24)
-  );
-
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.16) inset,
-    0 4px 14px rgba(0, 0, 0, 0.22);
+  background: rgba(167, 139, 250, 0.12);
 }
 
 /* 通过更高优先级统一覆盖旧版标题样式 */
@@ -306,10 +288,10 @@ html.dark .category-heading .category-title {
   margin: 0;
   padding: 0;
 
-  font-size: 18px;
-  font-weight: 700;
+  font-size: 17px;
+  font-weight: 650;
   line-height: 1.5;
-  letter-spacing: 0.015em;
+  letter-spacing: 0.01em;
 
   background: none;
   background-clip: initial;
@@ -327,169 +309,104 @@ html.dark .category-heading .category-title {
 }
 
 html.light .category-heading .category-title {
-  color: #342b4d;
+  color: #3a3450;
 }
 
 html.dark .category-heading .category-title {
-  color: #eee9ff;
+  color: #e6e1f3;
 }
 
-/* 分类站点数量：玻璃胶囊 */
+/* 分类站点数量：扁平淡色胶囊 */
 .category-count {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
 
-  min-width: 28px;
-  height: 24px;
+  min-width: 26px;
+  height: 22px;
   padding: 0 9px;
 
-  color: #6d28d9;
+  color: #8b7bb8;
 
-  border: 1px solid rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(124, 92, 196, 0.10);
   border-radius: 999px;
 
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.78),
-    rgba(196, 181, 253, 0.34)
-  );
-
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.9) inset,
-    0 3px 8px rgba(109, 40, 217, 0.10);
+  background: rgba(167, 139, 250, 0.09);
 
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 
   transition:
     transform 400ms var(--nav-motion),
-    box-shadow 380ms ease;
+    background-color 380ms ease;
 }
 
 html.dark .category-count {
-  color: #d0c0ff;
-  border-color: rgba(196, 181, 253, 0.24);
+  color: #a99bd4;
+  border-color: rgba(196, 181, 253, 0.12);
 
-  background: linear-gradient(
-    135deg,
-    rgba(139, 92, 246, 0.30),
-    rgba(59, 130, 246, 0.16)
-  );
-
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.14) inset,
-    0 3px 10px rgba(0, 0, 0, 0.18);
+  background: rgba(167, 139, 250, 0.11);
 }
 
-/* 分类延伸线：固定波长平铺的对称波浪，弧度不随容器宽度被拉平。
-   默认隐藏，hover 时从左向右描绘并自然淡出到右侧。 */
+/* 分类延伸线：一条极淡的细线，从左向右轻柔淡出。
+   默认常驻（很淡），hover 时略微提亮，不喧宾夺主。 */
 .category-divider {
   position: relative;
 
   flex: 1;
   min-width: 40px;
-  height: 18px;
-  margin-left: 4px;
+  height: 1px;
+  margin-left: 6px;
 
-  /* 一个完整波长 160px、上下对称的 S 形曲线。
-     平铺而非拉伸：宽屏也不会被拉成直线；首尾同高、上下对称，不会显歪。 */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='18' viewBox='0 0 160 18'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='0.5' stop-color='%2338bdf8'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 9 C 20 2, 60 2, 80 9 S 140 16, 160 9' fill='none' stroke='url(%23g)' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
-  background-repeat: repeat-x;
-  background-size: 160px 18px;
-  background-position: left center;
+  background: linear-gradient(
+    90deg,
+    rgba(124, 92, 196, 0.26) 0%,
+    rgba(124, 92, 196, 0.12) 45%,
+    transparent 100%
+  );
 
-  /* 整条线自左向右淡出，平铺的每一段之间不会显出深浅断层 */
-  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 58%, transparent 100%);
-  mask-image: linear-gradient(90deg, #000 0%, #000 58%, transparent 100%);
+  opacity: 0.7;
 
-  /* 用 clip-path 从左到右揭示 */
-  clip-path: inset(0 100% 0 0);
-  opacity: 0;
-
-  transition:
-    clip-path 1100ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 240ms ease;
+  transition: opacity 420ms ease;
 }
 
 html.dark .category-divider {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='18' viewBox='0 0 160 18'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23c4b5fd'/%3E%3Cstop offset='0.5' stop-color='%237dd3fc'/%3E%3Cstop offset='1' stop-color='%23c4b5fd'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 9 C 20 2, 60 2, 80 9 S 140 16, 160 9' fill='none' stroke='url(%23g)' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background: linear-gradient(
+    90deg,
+    rgba(167, 139, 250, 0.28) 0%,
+    rgba(167, 139, 250, 0.12) 45%,
+    transparent 100%
+  );
 }
 
-/* 曲线上的流光点：hover 时顺着曲线从左滑向右 */
+/* 线尾的一颗小圆点，作为轻柔的收束点缀 */
 .category-divider::after {
   content: "";
   position: absolute;
   top: 50%;
-  left: 0;
+  right: 0;
 
-  width: 14px;
-  height: 14px;
+  width: 4px;
+  height: 4px;
 
   border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(255, 255, 255, 0.95),
-    rgba(167, 139, 250, 0.5) 45%,
-    transparent 72%
-  );
+  background: rgba(124, 92, 196, 0.3);
 
-  transform: translate(-50%, -50%) scale(0);
-  opacity: 0;
+  transform: translate(50%, -50%);
 }
 
-/* 流光点顺着波浪上下起伏滑向右侧，与曲线弧度呼应 */
-@keyframes divider-shine {
-  0% {
-    left: 0;
-    transform: translate(-50%, -50%) scale(0.6);
-    opacity: 0;
-  }
-  15% {
-    left: 15%;
-    transform: translate(-50%, calc(-50% - 3px)) scale(1);
-    opacity: 1;
-  }
-  30% {
-    left: 30%;
-    transform: translate(-50%, calc(-50% - 6px)) scale(1);
-    opacity: 1;
-  }
-  50% {
-    left: 50%;
-    transform: translate(-50%, calc(-50% + 6px)) scale(1);
-    opacity: 1;
-  }
-  70% {
-    left: 70%;
-    transform: translate(-50%, calc(-50% - 6px)) scale(1);
-    opacity: 1;
-  }
-  85% {
-    left: 85%;
-    transform: translate(-50%, calc(-50% + 3px)) scale(1);
-    opacity: 0.85;
-  }
-  100% {
-    left: 100%;
-    transform: translate(-50%, -50%) scale(1);
-    opacity: 0;
-  }
+html.dark .category-divider::after {
+  background: rgba(167, 139, 250, 0.36);
 }
 
-/* hover 时描绘曲线，并让流光点从左指向右侧 */
+/* hover 时略微提亮，保持克制 */
 .category-heading:hover .category-divider {
-  clip-path: inset(0 0 0 0);
   opacity: 1;
 }
 
-.category-heading:hover .category-divider::after {
-  animation: divider-shine 1100ms cubic-bezier(0.25, 0.6, 0.3, 1);
-}
-
-/* 折叠箭头：玻璃圆钮 */
+/* 折叠箭头：轻量的淡色圆钮 */
 .category-chevron {
   display: inline-flex;
   flex: 0 0 30px;
@@ -499,14 +416,12 @@ html.dark .category-divider {
   width: 30px;
   height: 30px;
 
-  color: #84769f;
+  color: #9a90b4;
 
-  border: 1px solid rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(124, 92, 196, 0.10);
   border-radius: 10px;
 
-  background: rgba(255, 255, 255, 0.52);
-
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  background: rgba(167, 139, 250, 0.07);
 
   transition:
     transform 460ms var(--nav-motion),
@@ -516,10 +431,9 @@ html.dark .category-divider {
 }
 
 html.dark .category-chevron {
-  color: #cbbaff;
-  border-color: rgba(196, 181, 253, 0.2);
-  background: rgba(255, 255, 255, 0.06);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12) inset;
+  color: #b9abd9;
+  border-color: rgba(196, 181, 253, 0.12);
+  background: rgba(167, 139, 250, 0.08);
 }
 
 .category-heading.is-collapsed .category-chevron {
@@ -1224,9 +1138,4 @@ html.dark .site-desc-text {
   backdrop-filter: blur(var(--nav-card-blur));
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .category-divider::after {
-    animation: none !important;
-  }
-}
 

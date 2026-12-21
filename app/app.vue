@@ -8,11 +8,8 @@
     >
       <span class="aurora aurora--violet" />
       <span class="aurora aurora--blue" />
-      <span class="aurora aurora--rose" />
-      <span class="aurora aurora--teal" />
-      <span class="bg-halo" />
 
-      <!-- 彩色柔光圆：宽松分散，数量随设备宽度自适应（见 CSS 媒体查询） -->
+      <!-- 柔光圆：数量精简、低饱和，只留淡淡的空间层次 -->
       <div class="bg-discs">
         <span
           v-for="(disc, i) in discs"
@@ -50,7 +47,6 @@
         }"
       />
 
-      <span class="bg-grid" />
       <span class="bg-noise" />
     </div>
 
@@ -66,35 +62,21 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from "vue";
 
-/** 背景光点：位置、颜色、视差深度与漂浮参数 */
+/** 背景微光点：数量精简到 4 个，只做极淡的点缀 */
 const orbs = [
-  { top: "18%", left: "14%", size: 16, tone: "violet", depth: 18, floatX: 15, floatY: 24, floatScale: 1.4, duration: 13, delay: 0 },
-  { top: "28%", left: "82%", size: 22, tone: "blue", depth: 26, floatX: -14, floatY: 30, floatScale: 0.7, duration: 17, delay: 1.2 },
-  { top: "74%", left: "40%", size: 14, tone: "rose", depth: 14, floatX: 20, floatY: -28, floatScale: 1.5, duration: 11, delay: 0.6 },
-  { top: "12%", left: "55%", size: 11, tone: "teal", depth: 22, floatX: -18, floatY: 20, floatScale: 1.2, duration: 15, delay: 2.1 },
-  { top: "62%", left: "9%", size: 19, tone: "blue", depth: 30, floatX: 22, floatY: 18, floatScale: 0.8, duration: 19, delay: 0.9 },
-  { top: "48%", left: "70%", size: 13, tone: "violet", depth: 16, floatX: -20, floatY: -22, floatScale: 1.6, duration: 14, delay: 1.7 },
-  { top: "84%", left: "78%", size: 17, tone: "rose", depth: 24, floatX: 16, floatY: -20, floatScale: 1.1, duration: 16, delay: 0.3 },
-  { top: "36%", left: "33%", size: 10, tone: "teal", depth: 12, floatX: 12, floatY: 28, floatScale: 1.3, duration: 12, delay: 2.6 },
-  { top: "8%", left: "30%", size: 12, tone: "violet", depth: 20, floatX: 18, floatY: 16, floatScale: 0.9, duration: 18, delay: 1.1 },
-  { top: "58%", left: "90%", size: 15, tone: "blue", depth: 28, floatX: -16, floatY: -26, floatScale: 1.4, duration: 20, delay: 0.5 },
-  { top: "90%", left: "20%", size: 12, tone: "teal", depth: 16, floatX: 22, floatY: -18, floatScale: 1.0, duration: 13, delay: 3.0 },
-  { top: "42%", left: "52%", size: 9, tone: "rose", depth: 10, floatX: -14, floatY: 22, floatScale: 1.5, duration: 11, delay: 1.9 },
+  { top: "20%", left: "16%", size: 12, tone: "violet", depth: 14, floatX: 12, floatY: 18, floatScale: 1.2, duration: 18, delay: 0 },
+  { top: "26%", left: "84%", size: 14, tone: "blue", depth: 20, floatX: -10, floatY: 22, floatScale: 1.1, duration: 22, delay: 1.2 },
+  { top: "78%", left: "22%", size: 11, tone: "rose", depth: 12, floatX: 14, floatY: -18, floatScale: 1.1, duration: 16, delay: 0.6 },
+  { top: "82%", left: "80%", size: 13, tone: "teal", depth: 16, floatX: -12, floatY: -16, floatScale: 1.2, duration: 20, delay: 2.1 },
 ];
 
-/** 彩色柔光圆：色相更丰富，位置宽松分散（四角优先，逐级向内填充）。
- *  实际展示数量由 CSS 按设备宽度控制，窄屏 4 / 平板 6 / 桌面 8 / 宽屏 10。 */
+/** 柔光圆：统一到低饱和蓝紫色系，数量精简，四角轻柔分布。
+ *  实际展示数量由 CSS 按设备宽度控制，窄屏 2 / 平板 3 / 桌面 4。 */
 const discs = [
-  { top: "16%", left: "16%", size: 26, rgb: "251, 191, 36",  alpha: 0.26, depth: 8,  duration: 38, delay: 0 }, // 琥珀
-  { top: "18%", left: "82%", size: 23, rgb: "52, 211, 153",  alpha: 0.24, depth: 12, duration: 44, delay: 3 }, // 薄荷绿
-  { top: "80%", left: "18%", size: 25, rgb: "251, 113, 133", alpha: 0.24, depth: 10, duration: 40, delay: 6 }, // 珊瑚粉
-  { top: "80%", left: "80%", size: 27, rgb: "56, 189, 248",  alpha: 0.24, depth: 9,  duration: 46, delay: 2 }, // 天蓝
-  { top: "48%", left: "12%", size: 22, rgb: "250, 204, 21",  alpha: 0.18, depth: 6,  duration: 42, delay: 9 }, // 淡金
-  { top: "50%", left: "88%", size: 20, rgb: "217, 70, 239",  alpha: 0.20, depth: 11, duration: 36, delay: 4 }, // 品红
-  { top: "14%", left: "49%", size: 21, rgb: "34, 211, 238",  alpha: 0.20, depth: 13, duration: 48, delay: 7 }, // 青
-  { top: "86%", left: "50%", size: 24, rgb: "249, 115, 22",  alpha: 0.20, depth: 8,  duration: 41, delay: 1 }, // 橙
-  { top: "34%", left: "36%", size: 19, rgb: "167, 139, 250", alpha: 0.20, depth: 12, duration: 39, delay: 5 }, // 淡紫
-  { top: "64%", left: "64%", size: 23, rgb: "20, 184, 166",  alpha: 0.18, depth: 7,  duration: 45, delay: 8 }, // 绿松石
+  { top: "14%", left: "14%", size: 26, rgb: "167, 139, 250", alpha: 0.13, depth: 6,  duration: 42, delay: 0 }, // 淡紫
+  { top: "18%", left: "84%", size: 24, rgb: "96, 165, 250",  alpha: 0.12, depth: 9,  duration: 48, delay: 3 }, // 雾蓝
+  { top: "82%", left: "18%", size: 25, rgb: "192, 132, 252", alpha: 0.11, depth: 8,  duration: 46, delay: 6 }, // 浅紫
+  { top: "84%", left: "82%", size: 27, rgb: "125, 211, 252", alpha: 0.11, depth: 7,  duration: 50, delay: 2 }, // 浅天蓝
 ];
 
 /** 背景容器：CSS 变量只写在这一层，避免污染 documentElement
@@ -180,12 +162,12 @@ useHead({
   isolation: isolate;
   min-height: 100vh;
 
-  background-color: #f5f2fb;
+  background-color: #f7f8fc;
   color: inherit;
 }
 
 html.dark .app-root {
-  background-color: #141321;
+  background-color: #11131c;
 }
 
 /* 页面切换动画 */
@@ -214,42 +196,42 @@ html.dark .app-root {
   contain: layout paint style;
   isolation: isolate;
 
-  background-color: #f5f2fb;
+  background-color: #f7f8fc;
   background-image:
     radial-gradient(
-      ellipse at 12% 18%,
-      rgba(167, 116, 255, 0.20),
-      transparent 52%
+      ellipse at 8% 6%,
+      rgba(167, 139, 250, 0.16),
+      transparent 46%
     ),
     radial-gradient(
-      ellipse at 88% 14%,
-      rgba(96, 165, 250, 0.16),
+      ellipse at 92% 10%,
+      rgba(125, 211, 252, 0.14),
+      transparent 44%
+    ),
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(196, 181, 253, 0.10),
       transparent 50%
-    ),
-    radial-gradient(
-      ellipse at 52% 98%,
-      rgba(244, 114, 182, 0.13),
-      transparent 52%
     );
 }
 
 html.dark .site-background {
-  background-color: #141321;
+  background-color: #11131c;
   background-image:
     radial-gradient(
-      ellipse at 12% 18%,
-      rgba(124, 58, 237, 0.20),
-      transparent 55%
+      ellipse at 8% 6%,
+      rgba(124, 58, 237, 0.16),
+      transparent 48%
     ),
     radial-gradient(
-      ellipse at 88% 14%,
-      rgba(37, 99, 235, 0.16),
+      ellipse at 92% 10%,
+      rgba(37, 99, 235, 0.14),
+      transparent 46%
+    ),
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(91, 33, 182, 0.10),
       transparent 52%
-    ),
-    radial-gradient(
-      ellipse at 52% 98%,
-      rgba(190, 24, 93, 0.12),
-      transparent 55%
     );
 }
 
@@ -263,13 +245,13 @@ html.dark .site-background {
   /* 不再使用 filter: blur()：radial-gradient 本身已是平滑过渡，
      大面积高斯卷积在每帧 transform 动画时会被反复重算，代价极高。
      改用更宽的渐变色标实现同等柔和度，纯合成层动画由 GPU 直接处理。 */
-  opacity: 0.82;
+  opacity: 0.6;
   will-change: transform;
   backface-visibility: hidden;
 }
 
 html.dark .aurora {
-  opacity: 0.68;
+  opacity: 0.5;
 }
 
 /* 紫色主光团：左上 */
@@ -312,46 +294,6 @@ html.dark .aurora {
   animation: aurora-drift-two 22s ease-in-out infinite alternate;
 }
 
-/* 玫瑰光团：左下 */
-.aurora--rose {
-  bottom: -28%;
-  left: 12%;
-
-  width: 58vw;
-  height: 58vw;
-  min-width: 460px;
-  min-height: 460px;
-
-  background: radial-gradient(
-    circle at 50% 50%,
-    rgba(244, 114, 182, 0.42),
-    rgba(192, 132, 252, 0.24) 45%,
-    transparent 72%
-  );
-
-  animation: aurora-drift-three 20s ease-in-out infinite alternate;
-}
-
-/* 青色光团：右下 */
-.aurora--teal {
-  right: 6%;
-  bottom: -34%;
-
-  width: 52vw;
-  height: 52vw;
-  min-width: 420px;
-  min-height: 420px;
-
-  background: radial-gradient(
-    circle at 50% 50%,
-    rgba(45, 212, 191, 0.32),
-    rgba(129, 140, 248, 0.22) 46%,
-    transparent 72%
-  );
-
-  animation: aurora-drift-four 24s ease-in-out infinite alternate;
-}
-
 html.dark .aurora--violet {
   background: radial-gradient(
     circle at 50% 50%,
@@ -366,24 +308,6 @@ html.dark .aurora--blue {
     circle at 50% 50%,
     rgba(37, 99, 235, 0.48),
     rgba(29, 78, 216, 0.24) 46%,
-    transparent 72%
-  );
-}
-
-html.dark .aurora--rose {
-  background: radial-gradient(
-    circle at 50% 50%,
-    rgba(190, 24, 93, 0.38),
-    rgba(147, 51, 234, 0.24) 46%,
-    transparent 72%
-  );
-}
-
-html.dark .aurora--teal {
-  background: radial-gradient(
-    circle at 50% 50%,
-    rgba(13, 148, 136, 0.34),
-    rgba(79, 70, 229, 0.2) 46%,
     transparent 72%
   );
 }
@@ -403,88 +327,6 @@ html.dark .aurora--teal {
   }
   to {
     transform: translate3d(-20vw, 18vh, 0) scale(0.86) rotate(-28deg);
-  }
-}
-
-@keyframes aurora-drift-three {
-  from {
-    transform: translate3d(-3vw, 4vh, 0) scale(0.9) rotate(0deg);
-  }
-  to {
-    transform: translate3d(22vw, -16vh, 0) scale(1.24) rotate(30deg);
-  }
-}
-
-@keyframes aurora-drift-four {
-  from {
-    transform: translate3d(4vw, 3vh, 0) scale(1.18) rotate(0deg);
-  }
-  to {
-    transform: translate3d(-18vw, -20vh, 0) scale(0.88) rotate(-24deg);
-  }
-}
-
-/* 缓慢旋转的锥形光晕：让背景整体持续流动。
-   用径向遮罩代替 filter: blur() 做边缘柔化——超大元素上的高斯模糊
-   配合逐帧旋转会造成持续的滤镜重算，是背景里最昂贵的一层。
-   遮罩与 transform 旋转都由合成器处理，开销极低。 */
-.bg-halo {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-
-  width: 90vmax;
-  height: 90vmax;
-  margin: -45vmax 0 0 -45vmax;
-
-  border-radius: 50%;
-
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    rgba(167, 116, 255, 0.18) 55deg,
-    transparent 115deg,
-    rgba(96, 165, 250, 0.18) 195deg,
-    transparent 255deg,
-    rgba(244, 114, 182, 0.15) 315deg,
-    transparent 360deg
-  );
-
-  mask-image: radial-gradient(
-    circle at 50% 50%,
-    #000 0%,
-    rgba(0, 0, 0, 0.65) 40%,
-    transparent 72%
-  );
-  -webkit-mask-image: radial-gradient(
-    circle at 50% 50%,
-    #000 0%,
-    rgba(0, 0, 0, 0.65) 40%,
-    transparent 72%
-  );
-
-  opacity: 0.75;
-
-  animation: halo-spin 44s linear infinite;
-}
-
-html.dark .bg-halo {
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    rgba(124, 58, 237, 0.28) 55deg,
-    transparent 115deg,
-    rgba(37, 99, 235, 0.24) 195deg,
-    transparent 255deg,
-    rgba(190, 24, 93, 0.2) 315deg,
-    transparent 360deg
-  );
-  opacity: 0.6;
-}
-
-@keyframes halo-spin {
-  to {
-    transform: rotate(360deg);
   }
 }
 
@@ -542,33 +384,23 @@ html.dark .bg-disc {
   }
 }
 
-/* 按设备宽度决定展示数量：屏幕越宽，补进来的圆越多，始终留足间距 */
-.bg-disc:nth-child(n + 5) {
+/* 按设备宽度决定展示数量：窄屏 2 / 平板 3 / 桌面 4，留足呼吸感 */
+.bg-disc:nth-child(n + 3) {
   display: none;
 }
 
 @media (min-width: 768px) {
-  .bg-disc:nth-child(n + 5) {
+  .bg-disc:nth-child(n + 3) {
     display: block;
   }
 
-  .bg-disc:nth-child(n + 7) {
+  .bg-disc:nth-child(n + 4) {
     display: none;
   }
 }
 
 @media (min-width: 1280px) {
-  .bg-disc:nth-child(n + 7) {
-    display: block;
-  }
-
-  .bg-disc:nth-child(n + 9) {
-    display: none;
-  }
-}
-
-@media (min-width: 1600px) {
-  .bg-disc:nth-child(n + 9) {
+  .bg-disc:nth-child(n + 4) {
     display: block;
   }
 }
@@ -583,7 +415,7 @@ html.dark .bg-disc {
 
   border-radius: 50%;
 
-  opacity: 0.6;
+  opacity: 0.45;
 
   /* translate 用于鼠标视差，transform 用于自动漂浮，两者可叠加 */
   translate: calc(var(--pointer-x, 0) * var(--depth) * 1px)
@@ -628,7 +460,7 @@ html.dark .bg-disc {
 }
 
 html.dark .bg-orb {
-  opacity: 0.85;
+  opacity: 0.6;
 }
 
 @keyframes orb-float {
@@ -639,63 +471,6 @@ html.dark .bg-orb {
     transform: translate3d(var(--float-x), var(--float-y), 0)
       scale(var(--float-scale, 1.2));
   }
-}
-
-/* 极细网格：增强玻璃折射的空间感 */
-.bg-grid {
-  position: absolute;
-  inset: -10%;
-
-  display: block;
-
-  background-image:
-    linear-gradient(
-      to right,
-      rgba(124, 58, 237, 0.075) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      to bottom,
-      rgba(124, 58, 237, 0.075) 1px,
-      transparent 1px
-    );
-
-  background-size: 72px 72px;
-
-  mask-image: radial-gradient(
-    ellipse at 50% 35%,
-    #000 0%,
-    transparent 78%
-  );
-  -webkit-mask-image: radial-gradient(
-    ellipse at 50% 35%,
-    #000 0%,
-    transparent 78%
-  );
-
-  opacity: 0.7;
-
-  animation: grid-drift 30s linear infinite;
-}
-
-@keyframes grid-drift {
-  to {
-    transform: translate3d(72px, 72px, 0);
-  }
-}
-
-html.dark .bg-grid {
-  background-image:
-    linear-gradient(
-      to right,
-      rgba(167, 139, 250, 0.085) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      to bottom,
-      rgba(167, 139, 250, 0.085) 1px,
-      transparent 1px
-    );
 }
 
 /* 细微噪点：避免大面积渐变出现色带 */
@@ -711,19 +486,17 @@ html.dark .bg-grid {
 
   /* 不使用 mix-blend-mode：混合模式会强制整层离屏合成并逐像素混合。
      直接以更低透明度叠加即可获得同等细腻的颗粒感。 */
-  opacity: 0.05;
+  opacity: 0.04;
 }
 
 html.dark .bg-noise {
-  opacity: 0.07;
+  opacity: 0.055;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .aurora,
-  .bg-halo,
   .bg-disc,
-  .bg-orb,
-  .bg-grid {
+  .bg-orb {
     animation: none !important;
   }
 
