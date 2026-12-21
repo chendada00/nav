@@ -37,11 +37,61 @@
         </UFormField>
 
         <UFormField label="网站链接" name="url" required>
-          <UInput v-model="state.url" placeholder="请输入网站链接" class="w-full" size="lg" aria-describedby="url" />
+          <div class="flex w-full items-center gap-2">
+            <UInput
+              v-model="state.url"
+              placeholder="请输入网站链接"
+              class="min-w-0 flex-1"
+              size="lg"
+              aria-describedby="url"
+            />
+            <UButton
+              icon="ri:search-eye-line"
+              label="探测图标"
+              size="lg"
+              color="primary"
+              variant="soft"
+              class="shrink-0 cursor-pointer"
+              :loading="detecting"
+              :disabled="!isUrlValid || detecting"
+              @click="detectFavicon"
+            />
+          </div>
         </UFormField>
 
         <UFormField label="Logo" name="logo" required>
-          <UInput v-model="state.logo" placeholder="请输入Logo" class="w-full" size="lg" aria-describedby="logo" />
+          <div class="flex w-full items-center gap-2">
+            <UInput
+              v-model="state.logo"
+              placeholder="请输入Logo"
+              class="min-w-0 flex-1"
+              size="lg"
+              aria-describedby="logo"
+            />
+            <UPopover
+              v-if="state.logo"
+              mode="hover"
+              :open-delay="120"
+              :close-delay="80"
+              :content="{ side: 'top' }"
+              :ui="{ content: 'p-0' }"
+            >
+              <UButton
+                icon="ri:eye-line"
+                size="lg"
+                color="neutral"
+                variant="subtle"
+                class="shrink-0 cursor-pointer"
+                aria-label="预览 Logo"
+              />
+              <template #content>
+                <div class="flex flex-col items-center gap-2 p-3">
+                  <SiteImage :url="state.logo" :size="64" />
+                  <span class="text-xs text-muted">Logo 预览</span>
+                </div>
+              </template>
+            </UPopover>
+          </div>
         </UFormField>
 
         <UFormField label="图标颜色" name="color">
@@ -115,9 +165,10 @@
 
 <script setup lang="ts">
 import { z } from "zod";
-import type { WebsiteEdit, CategoryList } from "~/lib/type";
+import type { WebsiteEdit, CategoryList, Response } from "~/lib/type";
 import { RESPONSE_STATUS_CODE } from "~/lib/enum";
 import type { FormSubmitEvent } from "@nuxt/ui";
+import SiteImage from "~/components/SiteImage/index.vue";
 
 const props = defineProps<{
   modelValue: boolean;
@@ -184,6 +235,98 @@ const state = reactive<Partial<Schema>>(getDefaultState());
 
 // 加载状态
 const loading = ref(false);
+
+// 图标探测状态
+const detecting = ref(false);
+
+// 网站链接是否合法（校验通过才允许探测）
+const isUrlValid = computed(() => {
+  const value = state.url?.trim();
+  if (!value) return false;
+  return z.url().safeParse(value).success;
+});
+
+/**
+ * 在浏览器中验证图片是否真实可访问
+ * 用 <img> 加载并等待 onload / onerror，天然绕过跨域限制
+ */
+const testImageAccessible = (url: string, timeout = 6000): Promise<boolean> => {
+  return new Promise((resolve) => {
+    const img = new Image();
+    let settled = false;
+
+    const finish = (ok: boolean) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      img.onload = null;
+      img.onerror = null;
+      resolve(ok);
+    };
+
+    const timer = setTimeout(() => finish(false), timeout);
+    img.onload = () => finish(img.naturalWidth > 0);
+    img.onerror = () => finish(false);
+    img.src = url;
+  });
+};
+
+/**
+ * 自动探测网站图标，探测成功则填入 Logo 输入框
+ */
+const detectFavicon = async () => {
+  if (detecting.value || !isUrlValid.value) return;
+
+  detecting.value = true;
+  try {
+    const { code, msg, data } = await $fetch<Response<{ icons: string[] }>>(
+      "/api/websites/favicon",
+      { query: { url: state.url } }
+    );
+
+    if (code !== RESPONSE_STATUS_CODE.SUCCESS || !data?.icons?.length) {
+      toast.add({
+        title: msg || "未探测到可用的网站图标",
+        color: "error",
+        icon: "ri:close-circle-line",
+      });
+      return;
+    }
+
+    // 逐个交给浏览器验证，取第一个真实可访问的地址
+    let found: string | null = null;
+    for (const icon of data.icons) {
+      if (await testImageAccessible(icon)) {
+        found = icon;
+        break;
+      }
+    }
+
+    if (found) {
+      state.logo = found;
+      toast.add({
+        title: "图标探测成功",
+        description: "已自动填入 Logo，可悬停预览确认",
+        color: "success",
+        icon: "ri:checkbox-circle-line",
+      });
+    } else {
+      toast.add({
+        title: "未探测到可用的网站图标，请手动填写",
+        color: "warning",
+        icon: "ri:error-warning-line",
+      });
+    }
+  } catch {
+    toast.add({
+      title: "图标探测失败，请稍后重试",
+      color: "error",
+      icon: "ri:close-circle-line",
+    });
+  } finally {
+    detecting.value = false;
+  }
+};
 
 // 重置表单
 const resetForm = () => {
